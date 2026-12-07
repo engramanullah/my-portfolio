@@ -108,10 +108,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Identity & Email Copy */}
           <div className="md:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5 text-base font-semibold text-[var(--text)]">
-              <span className="inline-flex items-center justify-center w-7 h-7 bg-[var(--bg)] border border-[var(--border)] border-b-2 border-b-[var(--accent)] font-mono text-xs font-semibold text-[var(--text)]">
-                {profile.shortMark}
-              </span>
+            <Link to="/" className="inline-flex items-center text-base font-semibold tracking-tight text-[var(--text)] hover:text-[var(--accent-text)] transition-colors">
               <span>{profile.name}</span>
             </Link>
 

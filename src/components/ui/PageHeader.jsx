@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Stat from './Stat';
 
 export default function PageHeader({
   index,
@@ -55,14 +56,12 @@ export default function PageHeader({
           {facts.length > 0 ? (
             <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 border border-[var(--border)] bg-[var(--surface)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
               {facts.map((fact) => (
-                <div key={fact.label} className="p-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    {fact.label}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[var(--text)] leading-snug">
-                    {fact.value}
-                  </p>
-                </div>
+                <Stat
+                  key={fact.label}
+                  label={fact.label}
+                  value={fact.value}
+                  compact
+                />
               ))}
             </div>
           ) : null}

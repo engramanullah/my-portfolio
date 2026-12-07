@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../utils/seo';
 
 export default function NotFound() {
+  usePageMeta({
+    title: 'Page Not Found',
+    description: 'Requested route could not be found on Aman Ullah portfolio.',
+    path: '/404',
+  });
+
   return (
     <section className="section-shell">
       <div className="container-grid">

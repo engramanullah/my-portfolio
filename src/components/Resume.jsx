@@ -1,12 +1,31 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion';
 import { FiArrowLeft, FiDownload, FiPrinter } from 'react-icons/fi';
 import { profile } from '../data/profile';
 import { certifications, timelineItems } from '../data/experience';
 import { skillGroups } from '../data/skills';
 import { projects } from '../data/projects';
+import { usePageMeta } from '../utils/seo';
 
 export default function Resume() {
+  usePageMeta({
+    title: 'Resume / CV',
+    description:
+      'Printable one-column CV of Aman Ullah — Full Stack Web Developer at Hubmicroo (React, Laravel, Node.js, PostgreSQL, MySQL).',
+    path: '/resume',
+  });
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  useEffect(() => {
+    if (searchParams.get('print') === '1') {
+      const next = new URLSearchParams(searchParams);
+      next.delete('print');
+      setSearchParams(next, { replace: true });
+      window.setTimeout(() => window.print(), 260);
+    }
+  }, [searchParams, setSearchParams]);
+
   const featuredProjects = projects.filter((p) => p.featured);
 
   return (

@@ -4,6 +4,7 @@ import FeaturedProjects from '../components/FeaturedProjects';
 import Hero from '../components/Hero';
 import SectionHeader from '../components/SectionHeader';
 import { services } from '../data/services';
+import { usePageMeta } from '../utils/seo';
 
 const directoryCards = [
   {
@@ -37,6 +38,13 @@ const directoryCards = [
 ];
 
 export default function HomePage() {
+  usePageMeta({
+    title: 'Aman Ullah | Full Stack Web Developer',
+    description:
+      'Portfolio of Aman Ullah, Full Stack Web Developer at Hubmicroo building web applications, REST APIs, and role-based systems with React, Laravel, and Node.js.',
+    path: '/',
+  });
+
   return (
     <>
       <Hero />

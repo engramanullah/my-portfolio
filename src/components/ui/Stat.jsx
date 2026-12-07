@@ -1,12 +1,24 @@
-export default function Stat({ label, value, note = '', className = '' }) {
+export default function Stat({
+  label,
+  value,
+  note = '',
+  compact = false,
+  className = '',
+}) {
   return (
     <div
-      className={`border border-[var(--border)] bg-[var(--surface)] p-5 hover:bg-[var(--surface-hover)] transition-colors ${className}`}
+      className={`${
+        compact ? 'p-4' : 'border border-[var(--border)] bg-[var(--surface)] p-5'
+      } hover:bg-[var(--surface-hover)] transition-colors ${className}`}
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+      <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
         {label}
       </p>
-      <p className="mt-1.5 text-xl sm:text-2xl font-bold text-[var(--text)] tracking-tight">
+      <p
+        className={`mt-1 font-bold text-[var(--text)] leading-snug tracking-tight ${
+          compact ? 'text-sm sm:text-base' : 'text-xl sm:text-2xl'
+        }`}
+      >
         {value}
       </p>
       {note ? (

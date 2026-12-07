@@ -40,7 +40,7 @@ export default function AboutPage() {
     { label: 'Location', value: profile.location },
     {
       label: 'Education',
-      value: 'BS Software Engineering — Islamia University of Bahawalpur (RYK), In Progress',
+      value: 'BS Software Engineering — Islamia University of Bahawalpur (RYK) Campus, In Progress',
     },
     {
       label: 'Certification',

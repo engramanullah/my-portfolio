@@ -77,11 +77,8 @@ export default function Header() {
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex items-center gap-2 min-h-[40px] text-sm font-semibold tracking-tight text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
+          className="inline-flex items-center min-h-[40px] text-sm font-semibold tracking-tight text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
         >
-          <span className="inline-flex items-center justify-center w-6 h-6 bg-[var(--surface)] border border-[var(--border)] border-b-2 border-b-[var(--accent)] font-mono text-[11px] font-semibold text-[var(--text)]">
-            {profile.shortMark}
-          </span>
           <span>{profile.name}</span>
         </Link>
 
@@ -118,7 +115,7 @@ export default function Header() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="h-9 w-9 inline-flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="h-9 w-9 inline-flex items-center justify-center bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? <FiSun size={15} /> : <FiMoon size={15} />}
           </button>
@@ -148,7 +145,7 @@ export default function Header() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? <FiSun size={16} /> : <FiMoon size={16} />}
           </button>
