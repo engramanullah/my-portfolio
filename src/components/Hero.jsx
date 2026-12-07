@@ -1,138 +1,138 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { FiArrowRight, FiArrowUpRight, FiFileText } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import { FaCode, FaTerminal } from 'react-icons/fa';
+import { profile } from '../data/profile';
 
-const Hero = () => {
+export default function Hero() {
+  const quickFacts = [
+    { label: 'Experience', value: `${profile.experienceDuration} (${profile.company})` },
+    { label: 'Location', value: profile.location },
+    { label: 'Availability', value: profile.availability },
+  ];
+
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center relative overflow-hidden bg-transparent pt-20">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 py-20">
-        
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="space-y-8"
-        >
-          <div className="flex items-center gap-4">
-            <motion.div 
-              animate={{ width: [0, 48, 48] }}
-              transition={{ duration: 1 }}
-              className="h-[2px] bg-[#D4AF37]"
-            ></motion.div>
-            <h2 className="text-xl md:text-2xl font-bold text-white tracking-[0.3em] uppercase animate-glitch">
-              Engineer <span className="text-[#D4AF37]">01</span>
-            </h2>
-          </div>
-          
-          <div className="space-y-4">
-            <div className="flex flex-col gap-1">
-              <span className="text-[#D4AF37] font-mono text-sm opacity-50 tracking-widest">const developer = { "{" }</span>
-              <h1 className="text-4xl md:text-6xl font-medium text-white/80 pl-4">
-                name: <span className="text-white font-black uppercase tracking-tighter">Amanullah</span>,
-              </h1>
-              <span className="text-[#D4AF37] font-mono text-sm opacity-50 tracking-widest pl-4">role: "Web Developer"</span>
-              <span className="text-[#D4AF37] font-mono text-sm opacity-50 tracking-widest">{ "}" };</span>
-            </div>
-            <h2 className="text-6xl md:text-8xl font-black text-white tracking-tighter leading-none pt-4">
-              Web <br />
-              <span className="text-[#D4AF37]">DEVELOPER</span>
-            </h2>
-          </div>
+    <section id="home" className="section-shell">
+      <div className="container-grid">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-text)] mb-3">
+              {profile.title}
+            </p>
 
-          <p className="text-white/80 text-lg max-w-lg leading-relaxed border-l-2 border-yellow-500/50 pl-6">
-  Passionate Software Engineering student and Web Developer focused on creating 
-  modern, responsive, and user-friendly websites. I enjoy learning new technologies, 
-  building creative digital experiences, and turning ideas into real-world projects. 
-  Based in <span className="text-white font-bold">Rahim Yar Khan, Pakistan</span>, 
-  with a vision to work and grow <span className="text-yellow-300 font-bold">Globally</span>.
-</p>
-
-          <div className="flex flex-wrap gap-6 pt-6">
-            <a 
-              href="https://github.com/Amanullah236" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="px-10 py-4 bg-[#D4AF37] text-black font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)] active:scale-95 text-center flex items-center justify-center"
-            >
-              Learn More
-            </a>
-            <Link 
-              to="/resume" 
-              className="px-10 py-4 border border-[#D4AF37] text-[#D4AF37] font-black uppercase tracking-widest hover:bg-[#D4AF37] hover:text-black transition-all active:scale-95 flex items-center justify-center gap-2 text-center"
-            >
-              View Resume
-            </Link>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="relative flex justify-center lg:justify-end w-full"
-        >
-          {/* Professional IDE Window */}
-          <div className="relative w-full max-w-lg bg-[#0a0a0a] rounded-xl overflow-hidden border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
-            {/* Window Header */}
-            <div className="bg-white/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
-                <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-                <div className="w-3 h-3 rounded-full bg-[#27c93f]"></div>
-              </div>
-              <div className="text-[10px] font-mono text-white/20 uppercase tracking-[0.2em]">amanullah.js</div>
-              <div className="w-10"></div>
-            </div>
-
-            {/* IDE Content */}
-            <div className="p-4 md:p-8 font-mono text-xs md:text-sm leading-relaxed">
-              <div className="flex gap-4 md:gap-6">
-                <div className="text-white/10 text-right select-none space-y-1">
-                  {['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(n => <div key={n}>{n}</div>)}
-                </div>
-                <div className="space-y-1">
-                  <div><span className="text-[#c678dd]">class</span> <span className="text-[#e5c07b]">Amanullah</span> {"{"}</div>
-                  <div className="pl-4 font-black italic text-white/20">// Full Stack Software Engineer</div>
-                  <div className="pl-4"><span className="text-[#c678dd]">constructor</span>() {"{"}</div>
-                  <div className="pl-8"><span className="text-[#e06c75]">this</span>.<span className="text-[#d19a66]">name</span> = <span className="text-[#98c379]">"Engr. Amanullah"</span>;</div>
-                  <div className="pl-8"><span className="text-[#e06c75]">this</span>.<span className="text-[#d19a66]">degree</span> = <span className="text-[#98c379]">"BS Software Engineering"</span>;</div>
-                  <div className="pl-8"><span className="text-[#e06c75]">this</span>.<span className="text-[#d19a66]">skills</span> = [<span className="text-[#98c379]">"Laravel"</span>, <span className="text-[#98c379]">"React"</span>, <span className="text-[#98c379]">"PHP"</span>, <span className="text-[#98c379]">"MySQL"</span>];</div>
-                  <div className="pl-4">{"}"}</div>
-                  <div className="pl-4"><span className="text-[#61afef]">mission</span>() {"{"}</div>
-                  <div className="pl-8"><span className="text-[#c678dd]">return</span> <span className="text-[#98c379]">"Building scalable web solutions"</span>;</div>
-                  <div className="pl-4">{"}"}</div>
-                  <div>{"}"}</div>
-                  <div className="pt-4"><span className="text-[#5c6370] italic">// Initializing professional profile...</span></div>
-                  <div><span className="text-[#98c379]">console</span>.<span className="text-[#61afef]">log</span>(<span className="text-[#98c379]">"Status: Ready to Build."</span>);</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Glowing effect inside IDE */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#D4AF37]/5 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-
-          {/* Floating Icons */}
-          <div className="absolute -top-10 -right-10 text-[#D4AF37]/10 text-9xl animate-float"><FaCode /></div>
-          <div className="absolute -bottom-10 -left-10 text-white/5 text-8xl animate-float" style={{ animationDelay: '2s' }}><FaTerminal /></div>
-        </motion.div>
-      </div>
-
-      {/* Ticker Bar */}
-      <div className="absolute bottom-0 w-full bg-[#D4AF37]/5 backdrop-blur-sm border-t border-[#D4AF37]/10 py-4 overflow-hidden">
-        <div className="flex gap-20 whitespace-nowrap animate-glitch-slow">
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <span key={i} className="text-xs font-black uppercase tracking-[0.5em] text-white/50">
-                Advanced Systems <span className="text-[#D4AF37]">_</span> Web Development <span className="text-[#D4AF37]">_</span> Cyber Architecture
+            <div className="inline-flex items-center gap-2.5 border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 mb-5 max-w-full">
+              <span className="w-2 h-2 shrink-0 bg-[var(--accent)]" aria-hidden="true" />
+              <span className="text-xs text-[var(--text-muted)]">
+                {profile.availability}
               </span>
-            ))}
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text)] leading-[1.08]">
+              {profile.name}
+            </h1>
+
+            <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
+              {profile.heroSummary}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/projects"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2 bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-text)] text-sm font-medium transition-colors group"
+              >
+                <span>View Projects</span>
+                <FiArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </Link>
+
+              <Link
+                to="/contact"
+                className="min-h-[44px] px-5 inline-flex items-center border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] text-[var(--text)] text-sm font-medium transition-colors"
+              >
+                Contact Me
+              </Link>
+
+              <Link
+                to="/resume"
+                className="min-h-[44px] px-4 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text)] text-sm font-medium transition-colors"
+              >
+                <FiFileText size={14} aria-hidden="true" />
+                <span>View CV</span>
+              </Link>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+              <a
+                href={profile.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[36px] hover:text-[var(--accent-text)] transition-colors"
+              >
+                <span>LinkedIn</span>
+                <FiArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                href={profile.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[36px] hover:text-[var(--accent-text)] transition-colors"
+              >
+                <span>GitHub</span>
+                <FiArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                href={profile.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[36px] hover:text-[var(--accent-text)] transition-colors"
+              >
+                <span>WhatsApp</span>
+                <FiArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Compact square profile photo (eager LCP) */}
+          <div className="lg:col-span-4 flex lg:justify-end">
+            <div className="group relative border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] p-1.5 w-full max-w-[230px] sm:max-w-[250px] lg:max-w-[270px] transition-colors duration-200">
+              <div className="overflow-hidden border border-[var(--border)] bg-[var(--bg)]">
+                <img
+                  src={profile.profileImage.src}
+                  alt={profile.profileImage.alt}
+                  width={profile.profileImage.width}
+                  height={profile.profileImage.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="w-full aspect-square object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="mt-1.5 px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+                <span>{profile.company}</span>
+                <span className="text-[var(--accent-text)]">{profile.experienceDuration}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bordered facts row */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 border border-[var(--border)] bg-[var(--surface)] divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+          {quickFacts.map((fact) => (
+            <div
+              key={fact.label}
+              className="p-4 sm:p-5 hover:bg-[var(--surface-hover)] transition-colors"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                {fact.label}
+              </p>
+              <p className="mt-1 text-sm font-medium text-[var(--text)]">
+                {fact.value}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

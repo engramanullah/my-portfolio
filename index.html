@@ -1,17 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>engr.amanullah</title>
+    <title>Aman Ullah | Full Stack Web Developer</title>
     <meta
       name="description"
-      content="Engr. Amanullah - Full Stack Software Engineer specializing in React, Laravel, and Modern Web Systems."
+      content="Portfolio of Aman Ullah, Full Stack Web Developer at Hubmicroo building web applications, REST APIs, and role-based systems with React, Laravel, and Node.js."
     />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <script type="module" src="/src/main.jsx"></script>
+    <meta name="theme-color" content="#161816" />
+
+    <!-- TODO: Update canonical and OG URLs if you connect a custom domain on Vercel -->
+    <link rel="canonical" href="https://amanullah-portfolio.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aman Ullah | Full Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Web Developer building React, Laravel, and Node.js applications, REST APIs, and relational database architectures."
+    />
+    <meta property="og:url" content="https://amanullah-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://amanullah-portfolio.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aman Ullah | Full Stack Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Web Developer building React, Laravel, and Node.js applications, REST APIs, and relational database architectures."
+    />
+    <meta name="twitter:image" content="https://amanullah-portfolio.vercel.app/og-image.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Typography (non-render-blocking, zero swap reflow) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional"
+      />
+    </noscript>
+
+    <!-- Preload LCP Hero Portrait -->
+    <link rel="preload" as="image" href="/images/profile.webp" fetchpriority="high" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('amanullah-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', t === 'dark' ? '#161816' : '#F4F5F2');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aman Ullah",
+        "jobTitle": "Full Stack Web Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Hubmicroo"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Islamia University of Bahawalpur"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rahim Yar Khan",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "email": "mailto:amanullah310ab@gmail.com",
+        "url": "https://amanullah-portfolio.vercel.app/",
+        "sameAs": [
+          "https://github.com/engramanullah",
+          "https://www.linkedin.com/in/amanullah-anjum"
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-black text-white">
+  <body>
     <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

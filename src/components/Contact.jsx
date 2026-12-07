@@ -1,149 +1,381 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaPaperclip } from 'react-icons/fa';
+import { FiMail, FiMapPin, FiGithub, FiArrowUpRight } from 'react-icons/fi';
+import { FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
+import { profile } from '../data/profile';
+import SectionHeader from './SectionHeader';
 
-const Contact = () => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [fileName, setFileName] = useState('');
-  const { register, handleSubmit, formState: { errors }, reset } = useForm();
+export default function Contact() {
+  const [submitState, setSubmitState] = useState({
+    status: 'idle',
+    message: '',
+    mailtoUrl: '',
+    whatsappUrl: '',
+  });
 
-  const onSubmit = (data) => {
-    console.log(data);
-    setIsSubmitted(true);
-    reset();
-    setFileName('');
-    setTimeout(() => setIsSubmitted(false), 5000);
-  };
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+      _gotcha: '',
+    },
+  });
 
-  const handleFileChange = (e) => {
-    if (e.target.files[0]) {
-      setFileName(e.target.files[0].name);
+  const onSubmit = async (values) => {
+    // Honeypot check: silently succeed if filled by automated spam
+    if (values._gotcha) {
+      setSubmitState({
+        status: 'success',
+        message: 'Your message has been received. Thank you for reaching out.',
+        mailtoUrl: '',
+        whatsappUrl: '',
+      });
+      reset();
+      return;
+    }
+
+    const emailBody = `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`;
+    const mailtoUrl = `mailto:${profile.contact.email}?subject=${encodeURIComponent(
+      values.subject
+    )}&body=${encodeURIComponent(emailBody)}`;
+    const whatsappUrl = `${profile.contact.whatsappHref}?text=${encodeURIComponent(
+      `Hi Aman Ullah,\nName: ${values.name}\nEmail: ${values.email}\nSubject: ${values.subject}\n\n${values.message}`
+    )}`;
+
+    const formspreeId = (import.meta.env.VITE_FORMSPREE_ID || '').trim();
+    if (!formspreeId) {
+      // Seamless direct mail/WhatsApp dispatch when Formspree ID is not set yet
+      const link = document.createElement('a');
+      link.href = mailtoUrl;
+      link.click();
+
+      setSubmitState({
+        status: 'success',
+        message: `Your email draft to ${profile.contact.email} has been prepared. You can also send this inquiry directly via WhatsApp below.`,
+        mailtoUrl,
+        whatsappUrl,
+      });
+      reset();
+      return;
+    }
+
+    setSubmitState({ status: 'idle', message: '', mailtoUrl: '', whatsappUrl: '' });
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          subject: values.subject,
+          message: values.message,
+        }),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const apiMsg =
+          Array.isArray(payload?.errors) && payload.errors.length > 0
+            ? payload.errors.map((e) => e.message).join(', ')
+            : 'Unable to send message right now.';
+        throw new Error(apiMsg);
+      }
+
+      setSubmitState({
+        status: 'success',
+        message: 'Message sent successfully. I will reply as soon as possible.',
+        mailtoUrl: '',
+        whatsappUrl: '',
+      });
+      reset();
+    } catch (error) {
+      setSubmitState({
+        status: 'error',
+        message:
+          error instanceof Error && error.message
+            ? `${error.message} Use the direct email or WhatsApp action below instead.`
+            : `Submission failed. Use the direct email or WhatsApp action below instead.`,
+        mailtoUrl,
+        whatsappUrl,
+      });
     }
   };
 
+  const directChannels = [
+    {
+      label: 'Email',
+      value: profile.contact.email,
+      href: `mailto:${profile.contact.email}`,
+      icon: FiMail,
+      external: false,
+    },
+    {
+      label: 'WhatsApp',
+      value: profile.contact.whatsappDisplay,
+      href: profile.contact.whatsappHref,
+      icon: FaWhatsapp,
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      value: profile.contact.linkedinLabel,
+      href: profile.contact.linkedin,
+      icon: FaLinkedinIn,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      value: profile.contact.githubLabel,
+      href: profile.contact.github,
+      icon: FiGithub,
+      external: true,
+    },
+  ];
+
   return (
-    <section id="contact" className="py-24 bg-transparent relative border-t border-[#D4AF37]/10">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-20 items-start">
-          
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-[2px] bg-[#D4AF37]"></div>
-              <span className="text-white font-black tracking-[0.4em] uppercase text-xs">Transmission</span>
-            </div>
-            
-            <h2 className="text-5xl md:text-7xl font-black text-white mb-12 leading-none uppercase tracking-tighter">
-              Establish <br />
-              <span className="text-[#D4AF37]">Contact</span>
-            </h2>
+    <section id="contact" className="section-shell">
+      <div className="container-grid">
+        <SectionHeader
+          index="01"
+          label="Get In Touch"
+          title="Start a conversation"
+          description="Reach out for full-stack engineering roles, REST API architecture, or product development."
+        />
 
-            <AnimatePresence>
-              {isSubmitted && (
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
-                  className="p-6 bg-[#D4AF37]/10 border-l-4 border-[#D4AF37] text-white font-black uppercase tracking-widest text-xs mb-8"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Direct Channels */}
+          <div className="lg:col-span-5 border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--border)]">
+            {directChannels.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className="min-h-[64px] px-6 py-4 flex items-center justify-between gap-4 hover:bg-[var(--surface-hover)] transition-colors group"
                 >
-                  <span className="animate-pulse mr-2">●</span> Transmission Received Successfully
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
-              <div className="relative group">
-                <input 
-                  {...register("name", { required: "Name is required" })}
-                  type="text" 
-                  placeholder="Name"
-                  className="w-full bg-transparent border-b-2 border-white/20 py-4 focus:outline-none focus:border-[#D4AF37] transition-colors peer placeholder-transparent text-white font-bold uppercase tracking-widest"
-                  id="name"
-                />
-                <label htmlFor="name" className="absolute left-0 -top-2 text-[10px] font-black uppercase tracking-widest text-[#D4AF37] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-white/60 peer-focus:-top-2 peer-focus:text-[#D4AF37]">
-                  Identity
-                </label>
-                {errors.name && <span className="text-[#D4AF37] text-[10px] font-bold mt-1 absolute left-0 bottom-[-20px] uppercase">{errors.name.message}</span>}
-              </div>
-
-              <div className="relative group">
-                <input 
-                  {...register("email", { 
-                    required: "Email is required",
-                    pattern: { value: /^\S+@\S+$/i, message: "Invalid email address" }
-                  })}
-                  type="email" 
-                  placeholder="Email"
-                  className="w-full bg-transparent border-b-2 border-white/20 py-4 focus:outline-none focus:border-[#D4AF37] transition-colors peer placeholder-transparent text-white font-bold uppercase tracking-widest"
-                  id="email"
-                />
-                <label htmlFor="email" className="absolute left-0 -top-2 text-[10px] font-black uppercase tracking-widest text-[#D4AF37] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-white/60 peer-focus:-top-2 peer-focus:text-[#D4AF37]">
-                  Endpoint
-                </label>
-                {errors.email && <span className="text-[#D4AF37] text-[10px] font-bold mt-1 absolute left-0 bottom-[-20px] uppercase">{errors.email.message}</span>}
-              </div>
-
-              <div className="relative group">
-                <textarea 
-                  {...register("message", { required: "Message is required" })}
-                  rows="1"
-                  placeholder="Message"
-                  className="w-full bg-transparent border-b-2 border-white/20 py-4 focus:outline-none focus:border-[#D4AF37] transition-colors peer placeholder-transparent text-white font-bold uppercase tracking-widest resize-none"
-                  id="message"
-                ></textarea>
-                <label htmlFor="message" className="absolute left-0 -top-2 text-[10px] font-black uppercase tracking-widest text-[#D4AF37] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-white/60 peer-focus:-top-2 peer-focus:text-[#D4AF37]">
-                  Data Packet
-                </label>
-                {errors.message && <span className="text-[#D4AF37] text-[10px] font-bold mt-1 absolute left-0 bottom-[-20px] uppercase">{errors.message.message}</span>}
-              </div>
-
-              <div className="relative">
-                <label className="flex items-center gap-4 cursor-pointer text-white/30 hover:text-[#D4AF37] transition-colors">
-                  <FaPaperclip />
-                  <span className="text-[10px] font-black uppercase tracking-widest">{fileName || "Attach Documentation"}</span>
-                  <input 
-                    type="file" 
-                    className="hidden" 
-                    onChange={handleFileChange}
-                    accept="image/*,.pdf,.doc,.docx"
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span className="w-10 h-10 shrink-0 border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--accent-text)]">
+                      <Icon size={16} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                        {item.label}
+                      </p>
+                      <p className="text-sm font-medium text-[var(--text)] truncate">
+                        {item.value}
+                      </p>
+                    </div>
+                  </div>
+                  <FiArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-text)] transition-colors"
                   />
-                </label>
+                </a>
+              );
+            })}
+
+            <div className="px-6 py-4 flex items-center gap-4">
+              <span className="w-10 h-10 shrink-0 border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--text-muted)]">
+                <FiMapPin size={16} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  Location
+                </p>
+                <p className="text-sm font-medium text-[var(--text)]">
+                  {profile.location}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-7 border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+              {/* Honeypot field */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-gotcha">Leave this field empty</label>
+                <input
+                  id="contact-gotcha"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register('_gotcha')}
+                />
               </div>
 
-              <button 
-                type="submit"
-                className="w-full md:w-auto px-12 py-5 bg-[#D4AF37] text-black font-black uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all shadow-[0_0_30px_rgba(212,175,55,0.2)] active:scale-95"
-              >
-                Send Packet
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-xs uppercase tracking-wider text-[var(--text)] mb-2"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    aria-invalid={errors.name ? 'true' : 'false'}
+                    placeholder="Your name"
+                    {...register('name', {
+                      required: 'Please enter your name.',
+                      minLength: { value: 2, message: 'Name must be at least 2 characters.' },
+                    })}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  />
+                  {errors.name ? (
+                    <p role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+                      {errors.name.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-xs uppercase tracking-wider text-[var(--text)] mb-2"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    aria-invalid={errors.email ? 'true' : 'false'}
+                    placeholder="you@company.com"
+                    {...register('email', {
+                      required: 'Please enter your email address.',
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Please enter a valid email address.',
+                      },
+                    })}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  />
+                  {errors.email ? (
+                    <p role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+                      {errors.email.message}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="block font-mono text-xs uppercase tracking-wider text-[var(--text)] mb-2"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  aria-invalid={errors.subject ? 'true' : 'false'}
+                  placeholder="Project inquiry or role"
+                  {...register('subject', {
+                    required: 'Please enter a subject.',
+                    minLength: { value: 3, message: 'Subject must be at least 3 characters.' },
+                  })}
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                />
+                {errors.subject ? (
+                  <p role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+                    {errors.subject.message}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-xs uppercase tracking-wider text-[var(--text)] mb-2"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  aria-invalid={errors.message ? 'true' : 'false'}
+                  placeholder="Share project scope, timeline, or role details..."
+                  {...register('message', {
+                    required: 'Please enter your message.',
+                    minLength: { value: 10, message: 'Message must be at least 10 characters.' },
+                  })}
+                  className="w-full px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none resize-y"
+                />
+                {errors.message ? (
+                  <p role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+                    {errors.message.message}
+                  </p>
+                ) : null}
+              </div>
+
+              {submitState.status !== 'idle' ? (
+                <div
+                  role={submitState.status === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                  className={`p-4 border text-sm leading-relaxed space-y-3 ${
+                    submitState.status === 'success'
+                      ? 'border-[var(--accent)] bg-[var(--bg)] text-[var(--text)]'
+                      : 'border-red-500/60 bg-red-500/10 text-[var(--text)]'
+                  }`}
+                >
+                  <p>{submitState.message}</p>
+                  {submitState.mailtoUrl || submitState.whatsappUrl ? (
+                    <div className="flex flex-wrap gap-2">
+                      {submitState.mailtoUrl ? (
+                        <a
+                          href={submitState.mailtoUrl}
+                          className="min-h-[38px] px-3.5 inline-flex items-center gap-1.5 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-medium text-[var(--text)]"
+                        >
+                          <FiMail size={13} aria-hidden="true" />
+                          <span>Open Email Draft</span>
+                        </a>
+                      ) : null}
+                      {submitState.whatsappUrl ? (
+                        <a
+                          href={submitState.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[38px] px-3.5 inline-flex items-center gap-1.5 bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-text)] text-xs font-medium"
+                        >
+                          <FaWhatsapp size={13} aria-hidden="true" />
+                          <span>Send via WhatsApp</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="min-h-[44px] px-6 inline-flex items-center justify-center bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-60 text-[var(--btn-primary-text)] text-sm font-medium transition-colors cursor-pointer"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                </button>
+              </div>
             </form>
-          </motion.div>
-        </div>
-        
-        <div className="mt-32 pt-12 border-t border-white/10 text-center space-y-6 group">
-          <motion.h3 
-            whileHover={{ scale: 1.05, color: '#D4AF37' }}
-            className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter cursor-default transition-all"
-          >
-            Amanullah<span className="text-[#D4AF37]">_</span>
-          </motion.h3>
-          <p className="text-white/60 text-xs md:text-sm font-bold uppercase tracking-[0.5em] max-w-2xl mx-auto leading-relaxed">
-            Designed with focus <span className="text-[#D4AF37]">●</span> All rights reserved for Amanullah.
-          </p>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

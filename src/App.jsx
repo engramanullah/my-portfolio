@@ -1,71 +1,121 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeProvider';
 import Footer from './components/Footer';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Education from './components/Education';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import BackgroundCircles from './components/BackgroundCircles';
-import CustomCursor from './components/CustomCursor';
-import Languages from './components/Languages';
-import Resume from './components/Resume';
+import Header from './components/Header';
+import NotFound from './components/NotFound';
+import ScrollManager from './components/ScrollManager';
+import ScrollToTop from './components/ScrollToTop';
+import HomePage from './pages/HomePage';
 
-function App() {
-  useEffect(() => {
-    const handleScroll = (e) => {
-      const targetId = e.target.getAttribute('href');
-      if (targetId?.startsWith('#')) {
-        e.preventDefault();
-        const element = document.querySelector(targetId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    };
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const Resume = lazy(() => import('./components/Resume'));
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', handleScroll);
-    });
-
-    return () => {
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.removeEventListener('click', handleScroll);
-      });
-    };
-  }, []);
-
+function RouteFallback() {
   return (
-    <Router>
-      <div className="relative min-h-screen bg-black text-white selection:bg-[#D4AF37]/30 selection:text-white cursor-none overflow-x-hidden">
-        <CustomCursor />
-        <BackgroundCircles />
-        
-        <Routes>
-          <Route path="/" element={
-            <>
-              <Navbar />
-              <main className="relative z-10">
-                <Hero />
-                <About />
-                <Languages />
-                <Services />
-                <Education />
-                <Skills />
-                <Projects />
-                <Contact />
-              </main>
-              <Footer />
-            </>
-          } />
-          <Route path="/resume" element={<Resume />} />
-        </Routes>
+    <div className="container-grid py-16">
+      <div className="border border-[var(--border)] bg-[var(--surface)] p-6 font-mono text-xs text-[var(--text-muted)]">
+        Loading view...
       </div>
-    </Router>
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <BrowserRouter>
+        <ScrollManager />
+        <div className="relative min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+          {/* Fixed viewport architectural grid across all page backgrounds */}
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 pointer-events-none z-0 page-grid-bg no-print"
+          />
+
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--btn-primary-bg)] focus:text-[var(--btn-primary-text)] focus:text-sm focus:font-medium"
+          >
+            Skip to content
+          </a>
+
+          <Header />
+
+          <main id="main-content" className="relative z-10 flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route
+                path="/about"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <AboutPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/services"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <ServicesPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/projects"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <ProjectsPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/projects/:slug"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <ProjectDetailPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/experience"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <ExperiencePage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <ContactPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/resume"
+                element={
+                  <Suspense fallback={<RouteFallback />}>
+                    <Resume />
+                  </Suspense>
+                }
+              />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+
+          <div className="relative z-10">
+            <Footer />
+          </div>
+          <ScrollToTop />
+        </div>
+      </BrowserRouter>
+    </ThemeProvider>
+  );
+}
