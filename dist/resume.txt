@@ -1,0 +1,87 @@
+Aman Ullah | Full Stack Web Developer
+Rahim Yar Khan, Punjab, Pakistan
+amanullah310ab@gmail.com (mailto:amanullah310ab@gmail.com) | +92 349 8673236 (https://wa.me/923498673236) | amanullah-portfolio.vercel.app (https://amanullah-portfolio.vercel.app) | linkedin.com/in/amanullah-anjum (https://www.linkedin.com/in/amanullah-anjum) | github.com/engramanullah (https://github.com/engramanullah)
+
+SUMMARY
+-------
+Full Stack Web Developer with about 3.5 years of web development experience building operational web applications, REST APIs, and relational database architectures across Laravel, PHP, React.js, Node.js, Express.js, PostgreSQL, and MySQL. Engineered multi-department healthcare systems, role-based access control (RBAC) workflows, workforce management tools, logistics backends, and e-commerce platforms.
+
+SKILLS
+------
+Frontend: HTML5, CSS3, JavaScript, React.js, Next.js, Redux Toolkit, RTK Query, Tailwind CSS, Bootstrap, Ant Design
+Backend: PHP, Laravel, Node.js, Express.js, REST APIs, JWT, RBAC
+Databases: PostgreSQL, MySQL, MongoDB, Prisma
+Tools and DevOps: Git, GitHub, Postman, Swagger, Docker, AWS, Vercel, Cloudinary
+
+EXPERIENCE
+----------
+Full Stack Web Developer | Hubmicroo (Pakistan) | April 21, 2025 - Present
+- Build Hospital Management System modules across React.js, Redux Toolkit, and RTK Query covering patient intake, appointments, OPD/IPD encounters, EMR, pharmacy stock, laboratory and radiology tracking, ward and bed management, and billing.
+- Implement REST API endpoints with Node.js, Express.js, stateless JWT authentication, and department-level role-based access control (RBAC).
+- Design normalized PostgreSQL schemas using Prisma ORM paired with responsive Tailwind CSS and Ant Design administrative screens.
+- Develop decoupled employee management and transportation management system (TMS) frontends connected to dedicated backend REST services.
+- Build real estate listing portals, e-commerce platforms, and Laravel/PHP business applications backed by MySQL migrations.
+
+Web Developer Intern | Devicon Software House (Pakistan) | 2023 - 2024 (6 Months)
+- Built responsive frontend layouts using HTML5, CSS3, Bootstrap, and JavaScript across project tasks.
+- Integrated PHP server-side controllers with MySQL databases and resolved frontend-to-backend debugging issues.
+
+Web Development Trainee | Devicon Software House (Pakistan) | 2023 - 2024 (6 Months)
+- Completed six months of structured training covering frontend fundamentals, PHP backend concepts, and MySQL database management.
+- Developed foundational full-stack CRUD modules and practiced input validation workflows.
+
+PROJECTS
+--------
+Hospital Management System - Multi-department hospital operations system integrating clinical encounters, inventory, diagnostics, billing, and RBAC.
+Stack: React.js, Redux Toolkit, RTK Query, Tailwind CSS, Ant Design, Node.js, Express.js, PostgreSQL, Prisma, JWT, Cloudinary
+Links: Live Demo: https://clinic-frontend-pi.vercel.app/ | Case Study: https://amanullah-portfolio.vercel.app/projects/hospital-management
+Note: Private Org Repos: hubmicroo-hue/hospital-management & HMS-Backend
+- Implemented patient registration, OPD/IPD consultations, EMR records, lab/radiology queues, pharmacy stock, ward bed management, and consolidated billing workflows.
+- Built Node.js/Express REST APIs backed by PostgreSQL/Prisma schemas with JWT authentication and department-level RBAC guards.
+
+Employee Management System - Decoupled workforce management frontend client and backend API service for organizing employee records.
+Stack: React.js, REST API, Full Stack Architecture
+Links: Case Study: https://amanullah-portfolio.vercel.app/projects/employee-management
+Note: Private Org Repos: hubmicroo-hue/employee-management & employee-management-backend
+- Separated staff directory UI state from dedicated backend REST endpoints for employee record workflows.
+- Structured repository and API request boundaries for maintainable workforce administration modules.
+
+Transportation Management System (TMS) - Separated logistics client and backend API application coordinating transport dispatches and routes.
+Stack: Frontend Client, REST API, Logistics Workflow Architecture
+Links: Case Study: https://amanullah-portfolio.vercel.app/projects/tms
+Note: Private Org Repos: hubmicroo-hue/TMS & tms-backend
+- Developed separated TMS frontend views and backend REST APIs for organizing dispatch and transport records.
+- Replaced ad-hoc manual tracking steps with structured route and operational status workflows.
+
+ShopNow E-Commerce Platform - Full-stack storefront and Express/PostgreSQL REST API with client cache management and JWT auth.
+Stack: React.js, Tailwind CSS, TanStack Query, Zustand, Node.js, Express.js, PostgreSQL, Sequelize, JWT
+Links: Frontend Repo: https://github.com/engramanullah/shopnow-frontend | Backend Repo: https://github.com/engramanullah/shopnow-backend
+- Built a React storefront managing client cart state with Zustand and server query caching via TanStack Query.
+- Implemented Express REST endpoints backed by PostgreSQL, Sequelize ORM, JWT authentication, and server validation.
+
+Real Estate Platform - Web platform for browsing residential and commercial property listings, specifications, and inquiries.
+Stack: Full Stack Web Application, Listing Catalog & Filtering
+Links: Case Study: https://amanullah-portfolio.vercel.app/projects/real-estate
+Note: Private Org Repo: hubmicroo-hue/real-estate
+- Built structured property categorization, specification displays, and inquiry pathways across listings.
+- Designed responsive card layouts and browsing flows for desktop and mobile property searches.
+
+EDUCATION
+---------
+BS Software Engineering | Islamia University of Bahawalpur, Rahim Yar Khan Campus | 2023 - 2027 (Expected)
+Coursework focused on software engineering principles, data structures, relational database management systems, and software design.
+
+Intermediate (FSc Pre-Engineering) | Govt. Post Graduate College Khanpur | 2021 - 2023
+Pre-engineering studies in mathematics, physics, and foundational computing concepts.
+
+Matriculation (Computer Science) | Govt. Boys High School Chak No.225/1-L Head Fareed, Cholistan | 2019 - 2021
+Foundational studies in mathematics and introductory computer science.
+
+CERTIFICATIONS
+--------------
+Full Stack Web Developer Certification - Devicon Software House (2023 - 2024)
+Digital Marketing Training - Devcastle (Summer 2024 · 4 Months)
+
+LANGUAGES
+---------
+Urdu, Punjabi, Saraiki, English
