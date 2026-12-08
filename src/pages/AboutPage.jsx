@@ -27,33 +27,30 @@ const sectionNavItems = [
 ];
 
 export default function AboutPage() {
-  usePageMeta({
-    title: 'About',
-    description:
-      'About Aman Ullah, Full Stack Web Developer at Hubmicroo — engineering principles, workflow, Laravel vs Node.js philosophy, education at IUB RYK, and Devicon certification.',
-    path: '/about',
-  });
+  usePageMeta('/about');
 
   const glanceFacts = [
-    { label: 'Current Role', value: `${profile.title} at ${profile.company}` },
+    { label: 'Current Role', value: `${profile.title} at ${profile.company} (April 21, 2025 — Present)` },
     { label: 'Experience', value: profile.experienceDuration },
     { label: 'Location', value: profile.location },
     {
       label: 'Education',
-      value: 'BS Software Engineering — Islamia University of Bahawalpur (RYK) Campus, In Progress',
+      value: 'BS Software Engineering — Islamia University of Bahawalpur (RYK) Campus (2023–2027, In Progress)',
     },
     {
-      label: 'Certification',
-      value: 'Full Stack Web Developer — Devicon Software House',
+      label: 'Certifications',
+      value: 'Devicon Web Development (Training & Internship) · Devcastle Digital Marketing',
     },
     {
       label: 'Languages',
       value: profile.languages.map((l) => l.name).join(', '),
     },
-    { label: 'Availability', value: profile.availability },
+    { label: 'Availability', value: `${profile.availability} — ${profile.careerObjective}` },
   ];
 
-  const academicAndTraining = timelineItems.filter((item) => item.type !== 'Work');
+  const academicAndTraining = timelineItems.filter(
+    (item) => !item.type.startsWith('Work')
+  );
 
   return (
     <PageMotion>
@@ -272,7 +269,7 @@ export default function AboutPage() {
         index="06"
         label="Education & Training"
         title="Academic progression and practical certification"
-        description="University coursework in Software Engineering alongside structured full-stack development training. Unconfirmed dates remain flagged with TODO."
+        description="University coursework in Software Engineering alongside structured full-stack development training at Devicon and a digital marketing course at Devcastle."
       >
         <Timeline items={academicAndTraining} />
       </Section>
@@ -284,7 +281,7 @@ export default function AboutPage() {
         index="07"
         label="Languages"
         title="Spoken and written languages"
-        description="Proficiency labels are intentionally marked TODO unless explicitly verified."
+        description="Languages spoken and written, listed without unverified proficiency labels."
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--border)] bg-[var(--border)] gap-px">
           {profile.languages.map((lang) => (
@@ -293,9 +290,6 @@ export default function AboutPage() {
               className="bg-[var(--surface)] p-5 hover:bg-[var(--surface-hover)] transition-colors"
             >
               <p className="text-base font-semibold text-[var(--text)]">{lang.name}</p>
-              <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                {lang.level}
-              </p>
             </div>
           ))}
         </div>

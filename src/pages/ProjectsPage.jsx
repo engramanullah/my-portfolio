@@ -11,7 +11,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import GitHubReposSection from '../components/GitHubReposSection';
 import ProjectVisual from '../components/ProjectVisual';
 import CtaBand from '../components/ui/CtaBand';
-import { PageMotion } from '../components/ui/MotionWrapper';
 import PageHeader from '../components/ui/PageHeader';
 import RelatedLinks from '../components/ui/RelatedLinks';
 import Section from '../components/ui/Section';
@@ -83,12 +82,7 @@ function filterAndSortProjects({ activeCategory, searchQuery, selectedTechs, sor
 }
 
 export default function ProjectsPage() {
-  usePageMeta({
-    title: 'Projects',
-    description:
-      'Browse 12 full-stack and frontend projects by Aman Ullah across healthcare, workforce, logistics, e-commerce, real estate, Laravel, and dashboards.',
-    path: '/projects',
-  });
+  usePageMeta('/projects');
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -151,7 +145,7 @@ export default function ProjectsPage() {
     selectedTechs.length > 0;
 
   return (
-    <PageMotion>
+    <>
       <PageHeader
         index="03"
         label="Projects"
@@ -715,7 +709,7 @@ export default function ProjectsPage() {
                           .getElementById('archive')
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }}
-                      className="font-mono text-xs font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
+                      className="min-h-[44px] py-1.5 px-1 inline-flex items-center font-mono text-xs font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
                     >
                       {item.name}
                     </button>
@@ -771,6 +765,6 @@ export default function ProjectsPage() {
           },
         ]}
       />
-    </PageMotion>
+    </>
   );
 }

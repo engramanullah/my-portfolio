@@ -21,7 +21,6 @@ import {
 } from 'react-icons/fa';
 import Accordion from '../components/ui/Accordion';
 import Card from '../components/ui/Card';
-import { PageMotion } from '../components/ui/MotionWrapper';
 import PageHeader from '../components/ui/PageHeader';
 import RelatedLinks from '../components/ui/RelatedLinks';
 import Section from '../components/ui/Section';
@@ -156,12 +155,7 @@ function DispatchConfirmation({ state }) {
 }
 
 export default function ContactPage() {
-  usePageMeta({
-    title: 'Contact',
-    description:
-      'Contact Aman Ullah for Full Stack Web Development, REST APIs, or product inquiries via guided planner, quick form, email, or WhatsApp.',
-    path: '/contact',
-  });
+  usePageMeta('/contact');
 
   const [copiedKey, setCopiedKey] = useState('');
   const [localTime, setLocalTime] = useState(formatPakistanTime);
@@ -383,7 +377,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <PageMotion>
+    <>
       <PageHeader
         index="05"
         label="Contact"
@@ -1063,46 +1057,23 @@ export default function ContactPage() {
         index="08"
         label="Social Profiles"
         title="Verified developer & social accounts"
-        description="Unverified channels remain clearly marked TODO rather than linking to placeholder URLs."
+        description="Public developer and social accounts verified for this portfolio."
       >
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {profile.socials.map((soc) => {
+          {profile.socials.filter((soc) => soc.url).map((soc) => {
             const Icon = SOCIAL_ICON_MAP[soc.id] || FiGithub;
-            if (soc.url) {
-              return (
-                <a
-                  key={soc.id}
-                  href={soc.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${soc.label}: ${soc.handle}`}
-                  className="group min-h-[76px] p-4 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] flex flex-col justify-between gap-2 transition-colors"
-                >
-                  <div className="flex items-center justify-between text-[var(--text)] group-hover:text-[var(--accent-text)]">
-                    <Icon size={18} aria-hidden="true" />
-                    <FiArrowUpRight size={13} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-[var(--text)]">{soc.label}</p>
-                    <p className="font-mono text-[10px] text-[var(--text-muted)] truncate">
-                      {soc.handle}
-                    </p>
-                  </div>
-                </a>
-              );
-            }
-
             return (
-              <div
+              <a
                 key={soc.id}
-                aria-label={`${soc.label} link pending TODO`}
-                className="min-h-[76px] p-4 border border-[var(--border)] bg-[var(--bg)] opacity-75 flex flex-col justify-between gap-2"
+                href={soc.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${soc.label}: ${soc.handle}`}
+                className="group min-h-[76px] p-4 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] flex flex-col justify-between gap-2 transition-colors"
               >
-                <div className="flex items-center justify-between text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-[var(--text)] group-hover:text-[var(--accent-text)]">
                   <Icon size={18} aria-hidden="true" />
-                  <span className="font-mono text-[10px] border border-[var(--border)] px-1.5 py-0.5">
-                    TODO
-                  </span>
+                  <FiArrowUpRight size={13} aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[var(--text)]">{soc.label}</p>
@@ -1110,7 +1081,7 @@ export default function ContactPage() {
                     {soc.handle}
                   </p>
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>
@@ -1138,6 +1109,6 @@ export default function ContactPage() {
           },
         ]}
       />
-    </PageMotion>
+    </>
   );
 }

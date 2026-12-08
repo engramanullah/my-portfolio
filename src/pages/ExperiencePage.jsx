@@ -33,12 +33,7 @@ const sectionNavItems = [
 ];
 
 export default function ExperiencePage() {
-  usePageMeta({
-    title: 'Experience & Stack',
-    description:
-      'Work experience of Aman Ullah at Hubmicroo (~3.5 years), responsibilities, skills-in-practice matrix, Devicon certification, and IUB RYK education.',
-    path: '/experience',
-  });
+  usePageMeta('/experience');
 
   const navigate = useNavigate();
   const educationOnly = timelineItems.filter((item) => item.type === 'Education');
@@ -244,18 +239,18 @@ export default function ExperiencePage() {
         variant="bg"
         index="05"
         label="Certifications & Training"
-        title="Formal technical training credentials"
+        title="Formal technical & digital marketing credentials"
       >
         <div className="grid grid-cols-1 gap-4">
           {certifications.map((cert) => (
             <div
-              key={cert.title}
-              className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              key={cert.id || cert.title}
+              className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 flex flex-col md:flex-row md:items-start justify-between gap-6"
             >
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-text)]">
                   <FiAward size={14} aria-hidden="true" />
-                  <span>{cert.issuer}</span>
+                  <span>{cert.issuer} · {cert.type}</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-semibold text-[var(--text)]">
                   {cert.title}
@@ -263,17 +258,38 @@ export default function ExperiencePage() {
                 <p className="text-sm text-[var(--text-muted)] max-w-2xl leading-relaxed">
                   {cert.summary}
                 </p>
-                {!cert.assetUrl ? (
-                  <p className="font-mono text-[11px] text-[var(--text-muted)] pt-1">
-                    TODO: Attach certificate image or verification URL if available
+
+                {cert.certificateAvailable && cert.assetUrl ? (
+                  <div className="pt-3">
+                    <a
+                      href={cert.assetUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] px-3.5 py-2 font-mono text-xs text-[var(--accent-text)] transition-colors"
+                    >
+                      <span>View Certificate</span>
+                    </a>
+                  </div>
+                ) : cert.certificateAvailable ? (
+                  <p className="font-mono text-[11px] text-[var(--accent-text)] border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 inline-block mt-1">
+                    Certificate available — TODO: Add scanned certificate image path in src/data/experience.js
                   </p>
-                ) : null}
+                ) : (
+                  <p className="font-mono text-[11px] text-[var(--text-muted)] pt-1">
+                    Program completion record (no separate certificate file claimed or uploaded).
+                  </p>
+                )}
               </div>
 
-              <div className="shrink-0">
+              <div className="shrink-0 flex flex-col items-start md:items-end gap-2">
                 <span className="font-mono text-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-[var(--text-muted)] inline-block">
                   {cert.date}
                 </span>
+                {cert.duration ? (
+                  <span className="font-mono text-[11px] text-[var(--accent-text)]">
+                    Duration: {cert.duration}
+                  </span>
+                ) : null}
               </div>
             </div>
           ))}
@@ -377,11 +393,11 @@ export default function ExperiencePage() {
             {profile.resume.hasPdfFile ? (
               <a
                 href={profile.resume.pdfPath}
-                download
+                download={profile.resume.downloadName || 'Aman-Ullah-Full-Stack-Developer-Resume.pdf'}
                 className="min-h-[44px] px-4 inline-flex items-center justify-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--text)] text-xs font-medium uppercase tracking-wider transition-colors"
               >
                 <FiDownload size={14} aria-hidden="true" />
-                <span>Download /resume.pdf</span>
+                <span>Download PDF</span>
               </a>
             ) : null}
           </div>

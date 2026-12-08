@@ -3,52 +3,54 @@
 
 export const profile = {
   name: 'Aman Ullah',
-  shortMark: 'AU',
+  shortMark: 'A',
   title: 'Full Stack Web Developer',
+  specialization: 'Laravel, PHP, React.js & Modern Web Application Development',
   company: 'Hubmicroo',
-  experienceDuration: 'About 3.5 years',
+  experienceDuration: '3+ Years',
   location: 'Rahim Yar Khan, Punjab, Pakistan',
   timezone: {
     label: 'PKT (UTC+5)',
     iana: 'Asia/Karachi',
     note: 'Pakistan Standard Time',
   },
-  // TODO: Update availability text if your current status changes.
-  availability: 'Available for remote roles and select client projects',
-  // TODO: Replace with your final custom domain once configured on Vercel.
-  siteUrl: 'https://amanullah-portfolio.vercel.app',
+  availability: 'Open to New Opportunities',
+  careerObjective:
+    'Seeking professional Full Stack Web Developer opportunities, remote jobs, and international collaborations.',
+  // Canonical production host (Vercel). Update here only if a custom domain is connected.
+  siteUrl: 'https://engr-amanullah.vercel.app',
 
   heroSummary:
-    'I build production web applications, REST APIs, and role-based management systems with React, Laravel, and Node.js.',
+    'Specializing in Laravel, PHP, React.js, Node.js, and modern web application development—building responsive systems, REST APIs, and role-based platforms.',
 
   aboutParagraph:
-    'I work as a Full Stack Web Developer at Hubmicroo with about 3.5 years of experience shipping web applications across healthcare, workforce, logistics, e-commerce, and real estate. My focus is clean backend architecture, predictable REST APIs, and fast React interfaces that stay maintainable as teams and requirements grow.',
+    'I am a Full Stack Web Developer with 3+ years of experience in building modern, responsive, and scalable web applications. I specialize in PHP, Laravel, React.js, JavaScript, and backend development.',
 
   aboutFacts: [
     {
       label: 'Current Role',
-      value: 'Full Stack Web Developer at Hubmicroo',
+      value: 'Full Stack Web Developer at Hubmicroo (April 21, 2025 — Present)',
     },
     {
-      label: 'Certification',
-      value: 'Full Stack Web Developer — Devicon Software House',
+      label: 'Experience',
+      value: '3+ Years',
     },
     {
       label: 'Education',
       value: 'BS Software Engineering — Islamia University of Bahawalpur (Rahim Yar Khan Campus), In Progress',
     },
     {
-      label: 'Core Stack',
-      value: 'React, Laravel, Node.js, PostgreSQL, MySQL, MongoDB',
+      label: 'Certifications',
+      value: 'Devicon Web Development (Training & Internship) · Devcastle Digital Marketing',
     },
   ],
 
-  // Proficiency markers stay TODO unless explicitly supplied by you.
+  // Proficiency levels are intentionally not displayed until supplied.
   languages: [
-    { name: 'Urdu', level: 'TODO: Confirm proficiency level' },
-    { name: 'Punjabi', level: 'TODO: Confirm proficiency level' },
-    { name: 'Saraiki', level: 'TODO: Confirm proficiency level' },
-    { name: 'English', level: 'TODO: Confirm proficiency level' },
+    { name: 'Urdu' },
+    { name: 'Punjabi' },
+    { name: 'Saraiki' },
+    { name: 'English' },
   ],
 
   contact: {
@@ -90,27 +92,11 @@ export const profile = {
       url: 'https://www.instagram.com/amanullah.developer?igsh=b3o4MmF4YXBwYzZo',
       note: 'Developer updates',
     },
-    {
-      id: 'youtube',
-      label: 'YouTube',
-      handle: 'TODO: Channel URL',
-      // TODO: Add your verified YouTube channel URL once ready.
-      url: null,
-      note: 'TODO: Supply verified YouTube URL',
-    },
-    {
-      id: 'tiktok',
-      label: 'TikTok',
-      handle: 'TODO: Profile URL',
-      // TODO: Add your verified TikTok URL if active.
-      url: null,
-      note: 'TODO: Supply verified TikTok URL',
-    },
   ],
 
   profileImage: {
     src: '/images/profile.webp',
-    alt: 'Portrait of Aman Ullah, Full Stack Web Developer',
+    alt: 'Portrait of Aman Ullah, full stack web developer',
     width: 400,
     height: 400,
   },
@@ -126,9 +112,9 @@ export const profile = {
 
   resume: {
     summary:
-      'Full Stack Web Developer at Hubmicroo with about 3.5 years of experience building React, Laravel, and Node.js applications, REST APIs, role-based access systems, and relational database architectures.',
-    // TODO: Place your static PDF at public/resume.pdf and set hasPdfFile to true.
-    hasPdfFile: false,
-    pdfPath: '/resume.pdf',
+      'Full Stack Web Developer with 3+ years of experience building modern, responsive web applications, REST APIs, healthcare and workforce management systems, admin dashboards, and database-driven platforms using PHP, Laravel, React.js, Node.js, PostgreSQL, and MySQL.',
+    hasPdfFile: true,
+    pdfPath: '/Aman-Ullah-Resume.pdf',
+    downloadName: 'Aman-Ullah-Full-Stack-Developer-Resume.pdf',
   },
 };

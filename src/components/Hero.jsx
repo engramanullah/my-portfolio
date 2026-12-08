@@ -15,13 +15,13 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-8">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-text)] mb-3">
-              {profile.title}
+              {profile.title} · {profile.specialization}
             </p>
 
             <div className="inline-flex items-center gap-2.5 border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 mb-5 max-w-full">
               <span className="w-2 h-2 shrink-0 bg-[var(--accent)]" aria-hidden="true" />
               <span className="text-xs text-[var(--text-muted)]">
-                {profile.availability}
+                {profile.availability} — {profile.careerObjective}
               </span>
             </div>
 

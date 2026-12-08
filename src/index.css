@@ -1,5 +1,48 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -59,6 +102,15 @@
   color-scheme: light;
 }
 
+/* ATS Resume paper tokens (white sheet in both dark and light modes) */
+:root {
+  --resume-paper: #FFFFFF;
+  --resume-ink: #111827;
+  --resume-muted: #4B5563;
+  --resume-rule: #D1D5DB;
+  --resume-accent: #4E7463;
+}
+
 @layer base {
   ::selection {
     background-color: var(--selection-bg);
@@ -88,7 +140,7 @@
     font-family: var(--font-sans);
     background-color: var(--bg);
     color: var(--text);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -127,6 +179,11 @@
     padding-top: 84px;
     padding-bottom: 84px;
   }
+}
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
 }
 
 .container-grid {
@@ -193,7 +250,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm 14mm 14mm 14mm;
+    margin: 14mm;
   }
 
   *,
@@ -204,16 +261,23 @@
     box-shadow: none !important;
     background: transparent !important;
     background-image: none !important;
-    color: #111827 !important;
+    color: #000000 !important;
     border-color: #D1D5DB !important;
   }
 
+  :root,
   html,
-  body {
+  body,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --bg: #FFFFFF !important;
+    --surface: #FFFFFF !important;
+    color-scheme: light !important;
     background: #FFFFFF !important;
-    color: #111827 !important;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 9.5pt;
+    line-height: 1.36;
   }
 
   .no-print {
@@ -222,9 +286,18 @@
 
   .print-container {
     max-width: 100% !important;
+    width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
+    background: #FFFFFF !important;
+    font-size: 9.5pt !important;
+    line-height: 1.36 !important;
+  }
+
+  .resume-link {
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
   }
 
   .print-avoid-break {

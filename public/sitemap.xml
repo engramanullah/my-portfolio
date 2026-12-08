@@ -1,98 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: Replace URLs with your final production domain once configured on Vercel. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/</loc>
+    <loc>https://engr-amanullah.vercel.app/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/about</loc>
+    <loc>https://engr-amanullah.vercel.app/about</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects</loc>
+    <loc>https://engr-amanullah.vercel.app/services</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/experience</loc>
+    <loc>https://engr-amanullah.vercel.app/projects</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/resume</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/hospital-management</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/employee-management</loc>
+    <loc>https://engr-amanullah.vercel.app/experience</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/tms</loc>
+    <loc>https://engr-amanullah.vercel.app/contact</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/shopnow</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/e-commerce</loc>
+    <loc>https://engr-amanullah.vercel.app/resume</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/real-estate</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/hospital-management</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/employee-management</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/tms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/shopnow</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/e-commerce</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/elara-laravel</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/laravel-auth</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/real-estate</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/my-laravel-project</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/elara-laravel</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/winkup-dashboard</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/laravel-auth</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/lms-frontend</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/my-laravel-project</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://amanullah-portfolio.vercel.app/projects/animated-website</loc>
+    <loc>https://engr-amanullah.vercel.app/projects/winkup-dashboard</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/lms-frontend</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://engr-amanullah.vercel.app/projects/animated-website</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

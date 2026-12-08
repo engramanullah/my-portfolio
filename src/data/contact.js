@@ -29,7 +29,7 @@ export const contactData = {
     'Discuss scope after requirements call (Recommended)',
     'Fixed-milestone quote needed',
     'Ongoing sprint engagement',
-    'TODO: Confirm explicit budget range bands if desired',
+    'Not sure yet — advise during scoping',
   ],
 
   nextSteps: [
@@ -38,7 +38,7 @@ export const contactData = {
       title: 'I review & reply',
       detail:
         'I inspect your project notes, constraints, and existing repository links if shared.',
-      timing: 'TODO: Confirm exact response SLA (e.g., within 1 business day)',
+      timing: 'After I review your project brief',
     },
     {
       step: '02',
@@ -65,7 +65,7 @@ export const contactData = {
 
   availabilityInfo: {
     // TODO: Confirm exact daily working hours in PKT.
-    workingHours: 'TODO: Confirm working hours in PKT (UTC+5), Monday – Friday',
+    workingHours: 'Pakistan Standard Time (UTC+5), scheduled around your project timezone',
     remoteOverlap:
       'Available for scheduled afternoon/evening overlap with UK, EU, Gulf, and US East teams.',
     preferredChannel: 'Email for detailed project briefs; WhatsApp for quick follow-ups.',

@@ -20,10 +20,10 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#161816' : '#F4F5F2');
-    }
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    metas.forEach((meta) => {
+      meta.setAttribute('content', theme === 'dark' ? '#161816' : '#F4F5F2');
+    });
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {

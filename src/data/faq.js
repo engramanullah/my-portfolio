@@ -15,7 +15,7 @@ export const faqs = [
     id: 'pricing',
     question: 'How is pricing structured and what is the payment approach?',
     answer:
-      'Projects are scoped either as a fixed-milestone agreement when requirements are clear upfront, or on an ongoing sprint basis when features evolve over time. Specific pricing ranges depend on scope—TODO: Confirm standard milestone payment schedule/percentage split.',
+      'Projects are scoped either as a fixed-milestone agreement when requirements are clear upfront, or on an ongoing sprint basis when features evolve over time. Specific pricing ranges and payment milestones are agreed in writing after the scope is confirmed.',
   },
   {
     id: 'communication',

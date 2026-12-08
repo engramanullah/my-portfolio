@@ -7,6 +7,7 @@ import NotFound from './components/NotFound';
 import ScrollManager from './components/ScrollManager';
 import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
+import { preloadedRoute } from './routePreload';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
@@ -23,6 +24,21 @@ function RouteFallback() {
         Loading view...
       </div>
     </div>
+  );
+}
+
+function LazyRoute({ routePath, Layout }) {
+  const { path, Component } = preloadedRoute;
+  const isCurrent =
+    Component &&
+    (routePath === '/projects/:slug'
+      ? path?.startsWith('/projects/')
+      : path === routePath);
+  const Current = isCurrent ? Component : Layout;
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Current />
+    </Suspense>
   );
 }
 
@@ -52,59 +68,33 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route
                 path="/about"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <AboutPage />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/about" Layout={AboutPage} />}
               />
               <Route
                 path="/services"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <ServicesPage />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/services" Layout={ServicesPage} />}
               />
               <Route
                 path="/projects"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <ProjectsPage />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/projects" Layout={ProjectsPage} />}
               />
               <Route
                 path="/projects/:slug"
                 element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <ProjectDetailPage />
-                  </Suspense>
+                  <LazyRoute routePath="/projects/:slug" Layout={ProjectDetailPage} />
                 }
               />
               <Route
                 path="/experience"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <ExperiencePage />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/experience" Layout={ExperiencePage} />}
               />
               <Route
                 path="/contact"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <ContactPage />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/contact" Layout={ContactPage} />}
               />
               <Route
                 path="/resume"
-                element={
-                  <Suspense fallback={<RouteFallback />}>
-                    <Resume />
-                  </Suspense>
-                }
+                element={<LazyRoute routePath="/resume" Layout={Resume} />}
               />
               <Route path="*" element={<NotFound />} />
             </Routes>

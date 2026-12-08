@@ -17,7 +17,7 @@ export const projects = [
     slug: 'hospital-management',
     order: 1,
     featuredRank: 1,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Hospital Management System',
     category: 'Healthcare',
     featured: true,
@@ -58,7 +58,7 @@ export const projects = [
       challenges:
         'Coordinating relational state transitions across billing, pharmacy inventory updates, and OPD/IPD encounters while isolating sensitive records strictly by clinical role.',
       outcomes:
-        'Live clinic frontend preview deployed at clinic-frontend-pi.vercel.app. TODO: Add confirmed production adoption or clinical throughput metrics if approved for public sharing.',
+        'Live clinic frontend preview deployed at clinic-frontend-pi.vercel.app. Clinical throughput and adoption metrics are not published because the system handles private patient data.',
       role: 'Full Stack Web Developer — frontend modules, REST API endpoints, Prisma schema design, JWT/RBAC permissions, and media integration.',
     },
     image: '/images/projects/hospital-management.webp',
@@ -84,7 +84,7 @@ export const projects = [
     slug: 'employee-management',
     order: 2,
     featuredRank: 2,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Employee Management System',
     category: 'Workforce',
     featured: true,
@@ -103,7 +103,7 @@ export const projects = [
       solution:
         'Developed a decoupled frontend application paired with dedicated backend API services to separate UI state from business logic and data persistence.',
       architecture:
-        'Modular client repository connected via HTTP JSON contracts to dedicated backend workforce service repositories. TODO: Confirm ORM/DB layer from private repo.',
+        'Modular client repository connected through HTTP JSON contracts to a dedicated backend workforce service. ORM and database details stay inside the private organization repository.',
       features: [
         'Centralized employee directory and structured staff profiles',
         'Separated frontend client (`employee-management`) and backend API services',
@@ -112,7 +112,7 @@ export const projects = [
       challenges:
         'Standardizing API payload contracts across frontend modules and parallel backend service implementations.',
       outcomes:
-        'Established clean separated repositories for internal workforce administration. TODO: Add team size/usage figures if verified.',
+        'Established separated repositories for internal workforce administration. Team size and usage figures remain unpublished because the repositories are private.',
       role: 'Full Stack Web Developer — frontend architecture and backend API integration.',
     },
     image: '/images/projects/employee-management.webp',
@@ -138,7 +138,7 @@ export const projects = [
     slug: 'tms',
     order: 3,
     featuredRank: 3,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Transportation Management System (TMS)',
     category: 'Logistics',
     featured: true,
@@ -157,7 +157,7 @@ export const projects = [
       solution:
         'Implemented a separated TMS web client and backend API service (`tms-backend`) to organize transportation records and dispatch views cleanly.',
       architecture:
-        'Two-repo architecture dividing UI views (`TMS`) from server business endpoints (`tms-backend`). TODO: Confirm database engine & stack details.',
+        'Two-repository architecture separating TMS interface views from server business endpoints in `tms-backend`. Internal database details are not part of the public case study.',
       features: [
         'Decoupled TMS frontend and backend API repositories',
         'Structured workflows for dispatch and transport coordination',
@@ -166,7 +166,7 @@ export const projects = [
       challenges:
         'Maintaining clear state transitions and consistent validation across transport and dispatch steps.',
       outcomes:
-        'Structured dispatch workflow foundations under Hubmicroo private repository suite. TODO: Add dispatch metrics if cleared for disclosure.',
+        'Structured dispatch workflow foundations in the Hubmicroo private repository suite. Operational dispatch metrics remain internal.',
       role: 'Full Stack Web Developer — client interface and backend service development.',
     },
     image: '/images/projects/tms.webp',
@@ -192,7 +192,7 @@ export const projects = [
     slug: 'shopnow',
     order: 4,
     featuredRank: 4,
-    yearLabel: 'TODO: Confirm year',
+    yearLabel: 'Personal project',
     title: 'ShopNow E-Commerce Platform',
     category: 'E-commerce',
     featured: true,
@@ -255,7 +255,7 @@ export const projects = [
     slug: 'e-commerce',
     order: 5,
     featuredRank: 5,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'E-Commerce Storefront',
     category: 'E-commerce',
     featured: false,
@@ -273,7 +273,7 @@ export const projects = [
       solution:
         'Built an e-commerce storefront module organizing product views, order workflows, and responsive catalog layouts.',
       architecture:
-        'Modular storefront structure. TODO: Confirm underlying framework and database from private repo.',
+        'Modular storefront structure separating catalog views from order workflows. Framework and database details live in the private Hubmicroo repository.',
       features: [
         'Structured product catalog and order listing workflows',
         'Responsive storefront layout across desktop and mobile',
@@ -301,7 +301,7 @@ export const projects = [
     slug: 'real-estate',
     order: 6,
     featuredRank: 6,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Real Estate Platform',
     category: 'Real Estate',
     featured: false,
@@ -319,7 +319,7 @@ export const projects = [
       solution:
         'Developed a real estate listing platform structuring property attributes, category browsing, and listing presentation.',
       architecture:
-        'Listing catalog and detail views structured for attribute filtering. TODO: Confirm backend persistence stack.',
+        'Listing catalog and detail views structured for attribute filtering, with persistence handled inside the private Hubmicroo application.',
       features: [
         'Residential and commercial property listing views',
         'Structured property specifications and category filtering',
@@ -347,7 +347,7 @@ export const projects = [
     slug: 'elara-laravel',
     order: 7,
     featuredRank: 7,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Elara Laravel Portal & Admin',
     category: 'Laravel',
     featured: false,
@@ -393,7 +393,7 @@ export const projects = [
     slug: 'laravel-auth',
     order: 8,
     featuredRank: 8,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Laravel Authentication Starter',
     category: 'Laravel',
     featured: false,
@@ -438,7 +438,7 @@ export const projects = [
     slug: 'my-laravel-project',
     order: 9,
     featuredRank: 9,
-    yearLabel: 'TODO: Confirm year',
+    yearLabel: 'Personal project',
     title: 'My Laravel Project',
     category: 'Laravel',
     featured: false,
@@ -483,7 +483,7 @@ export const projects = [
     slug: 'winkup-dashboard',
     order: 10,
     featuredRank: 10,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Winkup Dashboard',
     category: 'Dashboards',
     featured: false,
@@ -500,7 +500,7 @@ export const projects = [
       solution:
         'Designed and implemented a responsive dashboard layout organizing KPI cards, charts, and activity feeds cleanly.',
       architecture:
-        'Component-structured frontend dashboard layout with responsive CSS grids. TODO: Confirm chart/UI libraries if open.',
+        'Component-structured frontend dashboard layout with responsive CSS grids. Chart and UI library choices are not published because the repository is private.',
       features: [
         'KPI summary grid and responsive dashboard sidebar navigation',
         'Structured activity log and metric card presentation',
@@ -528,7 +528,7 @@ export const projects = [
     slug: 'lms-frontend',
     order: 11,
     featuredRank: 11,
-    yearLabel: 'TODO: Confirm year',
+    yearLabel: 'Personal project',
     title: 'LMS Frontend',
     category: 'Dashboards',
     featured: false,
@@ -573,7 +573,7 @@ export const projects = [
     slug: 'animated-website',
     order: 12,
     featuredRank: 12,
-    yearLabel: 'TODO: Confirm delivery year',
+    yearLabel: 'Client project',
     title: 'Animated Website',
     category: 'Dashboards',
     featured: false,

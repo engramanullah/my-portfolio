@@ -28,7 +28,7 @@ export default function PageHeader({
                   {crumb.to ? (
                     <Link
                       to={crumb.to}
-                      className="hover:text-[var(--accent-text)] transition-colors py-1"
+                      className="min-h-[42px] px-1 inline-flex items-center hover:text-[var(--accent-text)] transition-colors"
                     >
                       {crumb.label}
                     </Link>

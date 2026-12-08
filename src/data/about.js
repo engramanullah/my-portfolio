@@ -1,9 +1,10 @@
 export const aboutContent = {
-  introHeading: 'Building dependable web systems with clear data models and predictable APIs',
+  introHeading: 'Full Stack Web Developer focused on Laravel, PHP, React.js & scalable web systems',
   introParagraphs: [
-    'I am Aman Ullah, a Full Stack Web Developer working at Hubmicroo with about 3.5 years of hands-on experience delivering production web systems. Most of my work sits at the intersection of operational workflows—hospital clinics, employee directories, fleet dispatch systems, retail storefronts, and Laravel admin portals.',
-    'On the backend, I design normalized PostgreSQL and MySQL schemas alongside MongoDB document stores, structuring validation, JWT or session authentication, and granular role-based access control (RBAC) across Node.js/Express and PHP/Laravel.',
-    'On the frontend, I focus on component-driven React interfaces with clear state management (Redux Toolkit, RTK Query, Zustand, TanStack Query) so admin dashboards and day-to-day operational screens stay responsive, readable, and straightforward to maintain.',
+    'I am a Full Stack Web Developer with 3+ years of experience in building modern, responsive, and scalable web applications. I specialize in PHP, Laravel, React.js, JavaScript, and backend development.',
+    'My professional journey includes structured web development training, practical internship experience, and working as a Full Stack Web Developer at Hubmicroo. I have experience developing business applications, healthcare management systems, employee management platforms, admin dashboards, and database-driven solutions.',
+    'Alongside software development, I have also completed professional training in Digital Marketing, which has helped me understand online business promotion and digital presence management.',
+    'I enjoy solving real-world problems through technology, collaborating with development teams, and continuously improving my technical skills. I am open to new professional opportunities and international collaborations.',
   ],
 
   principles: [
@@ -85,37 +86,37 @@ export const aboutContent = {
 
   philosophy: {
     paragraphs: [
-      'Technology choices should fit the system lifecycle and the team that maintains it—not trends. Across production client work, I work primarily in two complementary ecosystems: PHP/Laravel with MySQL, and JavaScript/Node.js with Express paired with React frontends.',
-      'For teams that need rapid server-rendered workflows, Blade/MVC dashboards, built-in authentication scaffolding, scheduled jobs, and relational reporting on standard MySQL hosting, Laravel provides strong structure out of the box.',
-      'When an application centers on an interactive SPA or multiple decoupled clients (web dashboards, React portals, third-party integrations) requiring rich client-side state caching via RTK Query or TanStack Query, Node.js/Express with PostgreSQL/Prisma or Sequelize keeps API contracts fast and flexible.',
+      'Technology choices should fit the system lifecycle and the team that maintains it—not trends. Across production client work, I work primarily across PHP/Laravel with MySQL and React.js with Node.js/Express and PostgreSQL/MongoDB.',
+      'For teams that need structured server-rendered workflows, MVC/Blade portals, CMS/admin dashboards, built-in validation, and relational reporting on MySQL hosting, PHP and Laravel deliver reliable conventions from day one.',
+      'When an application centers on an interactive SPA, real-time Socket.IO updates, AI API integration, or multi-client REST consumers requiring Redux Toolkit, RTK Query, or TanStack Query caching, Node.js/Express with PostgreSQL/Prisma or MongoDB keeps data contracts responsive and modular.',
     ],
     comparisonTable: [
       {
         dimension: 'Primary Ecosystem',
         laravel: 'PHP + Laravel (MVC / REST)',
-        node: 'Node.js + Express + React',
+        node: 'React.js + Node.js + Express',
       },
       {
         dimension: 'Database Pairing',
         laravel: 'MySQL with Eloquent ORM & Migrations',
-        node: 'PostgreSQL (Prisma / Sequelize) or MongoDB',
+        node: 'PostgreSQL (Prisma ORM) or MongoDB',
       },
       {
         dimension: 'Auth & Permissions',
         laravel: 'Session guards, policies, middleware',
-        node: 'Stateless JWT tokens + middleware RBAC',
+        node: 'JWT / Authorization tokens + RBAC guards',
       },
       {
         dimension: 'Best Fit',
-        laravel: 'Integrated admin portals, rapid CRUD, Blade + API backends',
-        node: 'API-first SPAs, complex client state, multi-client dashboards',
+        laravel: 'CMS/admin portals, business apps, Blade + API backends',
+        node: 'Real-time dashboards (Socket.IO), healthcare & SaaS SPAs, AI integrations',
       },
     ],
   },
 
   beyondCode: {
     summary:
-      'Outside day-to-day application delivery at Hubmicroo, I dedicate time to software engineering coursework at the Islamia University of Bahawalpur (Rahim Yar Khan Campus), study system design patterns, and follow technical communities focused on React and Laravel architecture.',
+      'Outside day-to-day application delivery at Hubmicroo, I continue BS Software Engineering studies at the Islamia University of Bahawalpur (Rahim Yar Khan Campus), study modern AI API integrations (Generative AI and RAG patterns), and apply Digital Marketing knowledge from Devcastle training.',
     items: [
       {
         label: 'Academic Study & Peer Learning',
@@ -123,15 +124,14 @@ export const aboutContent = {
           'Studying software engineering principles, relational databases, and algorithms alongside fellow BS Software Engineering peers at IUB RYK.',
       },
       {
-        label: 'Technical Content & Notes (YouTube)',
+        label: 'Technical Writing & Documentation',
         detail:
-          'Planning and sharing structured web development walkthroughs and implementation notes. Channel URL will be linked once verified.',
-        statusNote: 'TODO: Add verified YouTube channel URL in src/data/profile.js',
+          'Writing implementation notes, API usage guidance, and repository setup documentation for full-stack projects.',
       },
       {
         label: 'Open Code Repositories',
         detail:
-          'Maintaining public learning templates, frontend architectures, and full-stack experiments on GitHub.',
+          'Maintaining public templates, frontend architectures, and full-stack repositories on GitHub.',
         linkLabel: 'View GitHub Profile',
         linkHref: 'https://github.com/engramanullah',
       },

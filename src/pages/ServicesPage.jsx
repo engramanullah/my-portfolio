@@ -1,15 +1,29 @@
-import { FiArrowRight, FiCheck } from 'react-icons/fi';
+import {
+  FiActivity,
+  FiArrowRight,
+  FiBriefcase,
+  FiCheck,
+  FiCode,
+  FiCpu,
+  FiDatabase,
+  FiGitBranch,
+  FiGlobe,
+  FiGrid,
+  FiLayers,
+  FiLayout,
+  FiServer,
+} from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import Accordion from '../components/ui/Accordion';
 import Card from '../components/ui/Card';
 import CtaBand from '../components/ui/CtaBand';
-import { PageMotion } from '../components/ui/MotionWrapper';
 import PageHeader from '../components/ui/PageHeader';
 import RelatedLinks from '../components/ui/RelatedLinks';
 import Section from '../components/ui/Section';
 import StickySectionNav from '../components/ui/StickySectionNav';
 import Tag from '../components/ui/Tag';
 import { faqs } from '../data/faq';
+import { serviceDetails } from '../data/serviceDetails';
 import {
   collaborationTools,
   deliverablesChecklist,
@@ -19,6 +33,20 @@ import {
   workProcess,
 } from '../data/services';
 import { usePageMeta } from '../utils/seo';
+
+const SERVICE_ICONS = {
+  layers: FiLayers,
+  globe: FiGlobe,
+  server: FiServer,
+  layout: FiLayout,
+  cpu: FiCpu,
+  gitBranch: FiGitBranch,
+  grid: FiGrid,
+  database: FiDatabase,
+  activity: FiActivity,
+  briefcase: FiBriefcase,
+  code: FiCode,
+};
 
 const sectionNavItems = [
   { id: 'overview', label: 'Overview' },
@@ -32,12 +60,11 @@ const sectionNavItems = [
 ];
 
 export default function ServicesPage() {
-  usePageMeta({
-    title: 'Services',
-    description:
-      'Full-stack web application development, Node.js/Laravel REST APIs, React dashboards, JWT/RBAC security, and PostgreSQL/MySQL schema design by Aman Ullah.',
-    path: '/services',
-  });
+  usePageMeta('/services');
+
+  const visibleServices = services
+    .filter((service) => service.visible !== false)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   const scrollToDetail = (serviceId) => {
     const target = document.getElementById(`service-${serviceId}`);
@@ -52,7 +79,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <PageMotion>
+    <>
       <PageHeader
         index="02"
         label="Services"
@@ -61,9 +88,9 @@ export default function ServicesPage() {
           { label: 'Services' },
         ]}
         title="Full-stack engineering & backend architecture services"
-        description="Structured application development tailored for clear API contracts, role-based access control, and dependable relational data storage."
+        description="Twelve focused services covering Laravel/PHP, React.js, Node.js APIs, admin dashboards, databases, and AI-enabled web applications."
         facts={[
-          { label: 'Core Services', value: `${services.length} Areas` },
+          { label: 'Core Services', value: `${visibleServices.length} Areas` },
           { label: 'Domains Built', value: `${industries.length} Sectors` },
           { label: 'Delivery Model', value: `${workProcess.length} Stages` },
         ]}
@@ -77,46 +104,55 @@ export default function ServicesPage() {
         variant="bg"
         index="01"
         label="Services Overview"
-        title="Six technical capabilities"
+        title="Twelve technical & solution capabilities"
         description="Select any card below to inspect exact scope, deliverables, and related implementation work."
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((service, idx) => (
-            <Card key={service.id} className="p-6 flex flex-col justify-between gap-5">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-[var(--accent-text)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5">
-                    0{idx + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => scrollToDetail(service.id)}
-                    className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
-                  >
-                    Inspect Spec
-                  </button>
+          {visibleServices.map((service, idx) => {
+            const Icon = SERVICE_ICONS[service.iconName] || FiLayers;
+            const orderLabel = String(service.displayOrder || idx + 1).padStart(2, '0');
+            return (
+              <Card key={service.id} className="p-6 flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs text-[var(--accent-text)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5">
+                        {orderLabel}
+                      </span>
+                      <span className="w-7 h-7 border border-[var(--border)] bg-[var(--bg)] inline-flex items-center justify-center text-[var(--accent-text)]">
+                        <Icon size={14} aria-hidden="true" />
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => scrollToDetail(service.id)}
+                      className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors cursor-pointer"
+                    >
+                      Inspect Spec
+                    </button>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] tracking-tight">
+                    <button
+                      type="button"
+                      onClick={() => scrollToDetail(service.id)}
+                      className="text-left hover:text-[var(--accent-text)] transition-colors cursor-pointer"
+                    >
+                      {service.title}
+                    </button>
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] tracking-tight">
-                  <button
-                    type="button"
-                    onClick={() => scrollToDetail(service.id)}
-                    className="text-left hover:text-[var(--accent-text)] transition-colors cursor-pointer"
-                  >
-                    {service.title}
-                  </button>
-                </h3>
-                <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
 
-              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
-                {service.tags.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
-                ))}
-              </div>
-            </Card>
-          ))}
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+                  {service.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                </div>
+              </Card>
+            );
+          })}
         </div>
       </Section>
 
@@ -128,10 +164,13 @@ export default function ServicesPage() {
         label="Service Specifications"
         title="What each service covers in practice"
         description="Clear boundaries across architecture, implementation, client deliverables, and live portfolio references."
+        className="defer-render"
       >
         <div className="space-y-6">
-          {services.map((service, idx) => {
+          {visibleServices.map((service, idx) => {
             const reverseDesktop = idx % 2 === 1;
+            const Icon = SERVICE_ICONS[service.iconName] || FiLayers;
+            const orderLabel = String(service.displayOrder || idx + 1).padStart(2, '0');
             return (
               <article
                 key={service.id}
@@ -146,9 +185,12 @@ export default function ServicesPage() {
                   }`}
                 >
                   <div className="space-y-4">
-                    <span className="font-mono text-xs text-[var(--accent-text)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 inline-block">
-                      Service 0{idx + 1}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs text-[var(--accent-text)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 inline-flex items-center gap-1.5">
+                        <Icon size={13} aria-hidden="true" />
+                        <span>Service {orderLabel}</span>
+                      </span>
+                    </div>
                     <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text)] tracking-tight">
                       {service.title}
                     </h3>
@@ -178,13 +220,23 @@ export default function ServicesPage() {
                         </Tag>
                       ))}
                     </div>
-                    <Link
-                      to={`/projects/${service.relatedProjectSlug}`}
-                      className="min-h-[40px] px-3.5 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-mono uppercase tracking-wider text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
-                    >
-                      <span>Related Project: {service.relatedProjectTitle}</span>
-                      <FiArrowRight size={13} aria-hidden="true" />
-                    </Link>
+                    {service.relatedProjectSlug ? (
+                      <Link
+                        to={`/projects/${service.relatedProjectSlug}`}
+                        className="min-h-[40px] px-3.5 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-mono uppercase tracking-wider text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
+                      >
+                        <span>Related Project: {service.relatedProjectTitle}</span>
+                        <FiArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/contact"
+                        className="min-h-[40px] px-3.5 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-mono uppercase tracking-wider text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
+                      >
+                        <span>Discuss Scope</span>
+                        <FiArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </div>
 
@@ -224,6 +276,24 @@ export default function ServicesPage() {
                       ))}
                     </ul>
                   </div>
+
+                  {serviceDetails[service.id] ? (
+                    <div className="md:col-span-2 pt-5 border-t border-[var(--border)]">
+                      <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-text)] mb-3">
+                        How this service is delivered
+                      </h4>
+                      <div className="space-y-3">
+                        {serviceDetails[service.id].map((paragraph) => (
+                          <p
+                            key={paragraph.slice(0, 40)}
+                            className="text-sm text-[var(--text-muted)] leading-relaxed"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               </article>
             );
@@ -430,6 +500,6 @@ export default function ServicesPage() {
           },
         ]}
       />
-    </PageMotion>
+    </>
   );
 }

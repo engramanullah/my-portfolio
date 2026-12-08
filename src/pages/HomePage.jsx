@@ -38,12 +38,12 @@ const directoryCards = [
 ];
 
 export default function HomePage() {
-  usePageMeta({
-    title: 'Aman Ullah | Full Stack Web Developer',
-    description:
-      'Portfolio of Aman Ullah, Full Stack Web Developer at Hubmicroo building web applications, REST APIs, and role-based systems with React, Laravel, and Node.js.',
-    path: '/',
-  });
+  usePageMeta('/');
+
+  const previewServices = services
+    .filter((s) => s.visible !== false)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .slice(0, 6);
 
   return (
     <>
@@ -51,7 +51,7 @@ export default function HomePage() {
       <FeaturedProjects showViewAll />
 
       {/* Capabilities Snapshot & Dedicated Page Index */}
-      <section className="section-shell border-b-0">
+      <section className="section-shell border-b-0 defer-render">
         <div className="container-grid space-y-12">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 border-b border-[var(--border)] pb-6">
@@ -66,7 +66,7 @@ export default function HomePage() {
                 to="/services"
                 className="group shrink-0 min-h-[40px] px-4 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-wider text-[var(--text)] transition-colors self-start sm:self-end"
               >
-                <span>Process & FAQ</span>
+                <span>All {services.filter((s) => s.visible !== false).length} Services</span>
                 <FiArrowRight
                   size={13}
                   aria-hidden="true"
@@ -76,7 +76,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {services.map((service, idx) => (
+              {previewServices.map((service, idx) => (
                 <Link
                   key={service.id}
                   to="/services"

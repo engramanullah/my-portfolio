@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: Update canonical host once final production domain is configured.
-Sitemap: https://amanullah-portfolio.vercel.app/sitemap.xml
+Sitemap: https://engr-amanullah.vercel.app/sitemap.xml

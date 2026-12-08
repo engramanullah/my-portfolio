@@ -8,24 +8,23 @@ import {
 import { Link, useParams } from 'react-router-dom';
 import ProjectVisual from '../components/ProjectVisual';
 import CtaBand from '../components/ui/CtaBand';
-import { PageMotion } from '../components/ui/MotionWrapper';
 import PageHeader from '../components/ui/PageHeader';
 import Tag from '../components/ui/Tag';
 import { projects } from '../data/projects';
+import { projectDetails } from '../data/projectDetails';
+import { services } from '../data/services';
 import { usePageMeta } from '../utils/seo';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
   const projectIndex = projects.findIndex((item) => item.slug === slug);
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
+  const detail = project ? projectDetails[project.slug] : null;
+  const relatedServices = detail
+    ? services.filter((service) => detail.serviceIds?.includes(service.id))
+    : [];
 
-  usePageMeta({
-    title: project ? `${project.title} — Case Study` : 'Project Not Found',
-    description: project
-      ? `${project.title} (${project.category}): ${project.summary}`
-      : 'Project case study could not be found.',
-    path: project ? `/projects/${project.slug}` : '/projects',
-  });
+  usePageMeta(project ? `/projects/${project.slug}` : '/404');
 
   if (!project) {
     return (
@@ -59,7 +58,7 @@ export default function ProjectDetailPage() {
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
 
   return (
-    <PageMotion>
+    <>
       <PageHeader
         index={project.featured ? 'Featured Case Study' : 'Case Study'}
         label={project.category}
@@ -72,12 +71,12 @@ export default function ProjectDetailPage() {
         description={project.summary}
         facts={[
           { label: 'Category', value: project.category },
-          { label: 'Timeline', value: project.yearLabel || 'TODO' },
+          { label: 'Project Type', value: project.yearLabel },
           { label: 'Stack Count', value: `${project.stack.length} Tools` },
         ]}
       />
 
-      <section className="py-12 md:py-16 border-b border-[var(--border)] bg-transparent">
+      <section className="py-12 md:py-16 border-b border-[var(--border)] bg-transparent defer-render">
         <div className="container-grid space-y-8">
           {/* Action bar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -220,6 +219,24 @@ export default function ProjectDetailPage() {
                       </p>
                     </div>
                   </div>
+
+                  {detail?.implementation ? (
+                    <div className="border border-[var(--border)] bg-[var(--surface)] p-6">
+                      <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-text)] mb-3">
+                        05 / Implementation Notes
+                      </h2>
+                      <div className="space-y-3">
+                        {detail.implementation.map((paragraph) => (
+                          <p
+                            key={paragraph.slice(0, 40)}
+                            className="text-sm text-[var(--text-muted)] leading-relaxed"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </>
               ) : null}
             </div>
@@ -234,7 +251,7 @@ export default function ProjectDetailPage() {
                     <Link
                       key={tech}
                       to={`/projects?tech=${encodeURIComponent(tech)}`}
-                      className="hover:opacity-90"
+                      className="inline-flex items-center min-h-[42px] sm:min-h-0 hover:opacity-90"
                     >
                       <Tag tone="surface">{tech}</Tag>
                     </Link>
@@ -281,6 +298,27 @@ export default function ProjectDetailPage() {
                       </div>
                     )
                   )}
+                </div>
+              ) : null}
+
+              {relatedServices.length > 0 ? (
+                <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] mb-3">
+                    Related Services
+                  </h2>
+                  <ul className="space-y-2">
+                    {relatedServices.map((service) => (
+                      <li key={service.id}>
+                        <Link
+                          to={`/services#service-${service.id}`}
+                          className="min-h-[40px] px-3 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] text-xs font-medium text-[var(--text)] transition-colors"
+                        >
+                          <span>{service.title}</span>
+                          <FiArrowRight size={12} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ) : null}
 
@@ -353,6 +391,6 @@ export default function ProjectDetailPage() {
       </section>
 
       <CtaBand />
-    </PageMotion>
+    </>
   );
 }

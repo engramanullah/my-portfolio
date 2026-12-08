@@ -41,7 +41,7 @@ export default function CtaBand({
               {profile.resume.hasPdfFile ? (
                 <a
                   href={profile.resume.pdfPath}
-                  download
+                  download={profile.resume.downloadName || 'Aman-Ullah-Full-Stack-Developer-Resume.pdf'}
                   className="min-h-[44px] px-4 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--text)] text-xs font-medium uppercase tracking-wider transition-colors"
                 >
                   <FiDownload size={13} aria-hidden="true" />
