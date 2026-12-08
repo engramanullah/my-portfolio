@@ -17,26 +17,26 @@ If `VITE_FORMSPREE_ID` is empty at build time, the contact form still works via 
 3. `npm run prerender` — `scripts/prerender.mjs` boots a static server on `127.0.0.1:4178`, opens every route in headless Chromium, waits for the real `<title>`, settles fonts/lazy sections, and writes fully rendered HTML to `dist/index.html`, `dist/<route>.html`, `dist/projects/<slug>.html`, and `dist/404.html`. It also asserts exactly one `<h1>`, a filled `#root`, and the correct canonical per route.
 4. `npm run seo:verify` — audits all 20 prerendered files (title 50–63 chars, description 140–163 chars, canonical host match, JSON-LD presence). Exits non-zero on any failure.
 
-**Important:** Playwright launches a real Chromium during the build. With install scripts disabled (`npm ci --ignore-scripts`), the browser binary is not downloaded automatically, so the Vercel build command must install it explicitly. Locally it is already installed.
+**Important:** Playwright launches a real Chromium during the build. Vercel's build image does not provide the required Chromium system libraries, so cloud builds that call `npm run build` fail. Therefore `dist/` is committed and Vercel serves it directly as a static deployment.
 
 ## 3. Vercel Project Settings
 
 | Setting | Value |
 | :--- | :--- |
 | Framework Preset | Vite |
-| Install Command | `npm ci --ignore-scripts` |
-| Build Command | `npx playwright install chromium --with-deps && npm run build` |
-| Output Directory | `dist` |
+| Install Command | no-op (set in `vercel.json`) |
+| Build Command | no-op (set in `vercel.json`) |
+| Output Directory | `dist` (committed) |
 | Node.js Version | 22.x |
 | Routing | None needed. `vercel.json` sets `cleanUrls: true`, `trailingSlash: false`. Each route is served as its own prerendered file; only `/index.html` → `/` and `/home` → `/` redirects exist. No SPA catch-all rewrite — unknown paths hit `404.html` with a real 404 status. |
 
-Alternative (recommended for this machine): deploy a locally built artifact, so Vercel never needs Chromium:
+Release workflow (every update):
 
 ```bash
-npm ci --ignore-scripts
-npm run build            # includes prerender + SEO verification
-vercel build --prod      # reuses the local dist output
-vercel deploy --prebuilt --prod
+npm ci --ignore-scripts   # only when dependencies changed
+npm run build             # sitemap -> vite build -> prerender -> SEO verification
+git add dist && git commit -m "build: refresh prerendered output"
+git push                  # Vercel redeploys the committed dist automatically
 ```
 
 `vercel.json` also defines security headers (HSTS, CSP with Formspree + GitHub API allowances, nosniff, DENY framing, Permissions-Policy) and immutable caching for `/assets`, `/fonts`, and 30-day caching for `/images`, `/og`.
