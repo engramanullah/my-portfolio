@@ -58,7 +58,8 @@ async function settle(page) {
       await new Promise((resolve) => setTimeout(resolve, 40));
     }
     window.scrollTo(0, 0);
-    await new Promise((resolve) => setTimeout(resolve, 350));
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise((resolve) => setTimeout(resolve, 700));
   });
 }
 
@@ -99,6 +100,13 @@ try {
 
       const html = await page.evaluate(() => {
         document.documentElement.lang = 'en';
+        // Vite's preload helper injects absolute URLs based on the snapshot server origin.
+        document.querySelectorAll('link[rel="modulepreload"]').forEach((link) => {
+          const href = link.getAttribute('href') || '';
+          if (href.startsWith(location.origin)) {
+            link.setAttribute('href', href.slice(location.origin.length));
+          }
+        });
         return `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
       });
 

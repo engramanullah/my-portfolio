@@ -17,7 +17,6 @@ import {
   FaLinkedinIn,
   FaTiktok,
   FaWhatsapp,
-  FaYoutube,
 } from 'react-icons/fa';
 import Accordion from '../components/ui/Accordion';
 import Card from '../components/ui/Card';
@@ -46,7 +45,6 @@ const SOCIAL_ICON_MAP = {
   linkedin: FaLinkedinIn,
   facebook: FaFacebookF,
   instagram: FaInstagram,
-  youtube: FaYoutube,
   tiktok: FaTiktok,
 };
 

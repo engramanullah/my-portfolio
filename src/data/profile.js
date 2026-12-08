@@ -92,6 +92,13 @@ export const profile = {
       url: 'https://www.instagram.com/amanullah.developer?igsh=b3o4MmF4YXBwYzZo',
       note: 'Developer updates',
     },
+    {
+      id: 'tiktok',
+      label: 'TikTok',
+      handle: 'tiktok.com/@engr.amanullah',
+      url: 'https://www.tiktok.com/@engr.amanullah',
+      note: 'Developer videos',
+    },
   ],
 
   profileImage: {

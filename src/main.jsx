@@ -12,11 +12,7 @@ const app = (
 )
 
 const mount = () => {
-  if (container.firstElementChild) {
-    ReactDOM.hydrateRoot(container, app)
-  } else {
-    ReactDOM.createRoot(container).render(app)
-  }
+  ReactDOM.createRoot(container).render(app)
 }
 
 const routeChunks = {
