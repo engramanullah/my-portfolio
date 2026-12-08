@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run sitemap && vite build && npm run prerender && npm run seo:verify",
+    "dev": "node init && vite",
+    "build": "node init && npm run sitemap && vite build && npm run prerender && npm run seo:verify",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "prerender": "node scripts/prerender.mjs",
     "seo:verify": "node scripts/verify-seo.mjs",

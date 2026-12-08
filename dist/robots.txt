@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engr-amanullah.vercel.app/sitemap.xml
