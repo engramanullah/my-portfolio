@@ -13,6 +13,7 @@ import Timeline from '../components/ui/Timeline';
 import { aboutContent } from '../data/about';
 import { timelineItems } from '../data/experience';
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 import { usePageMeta } from '../utils/seo';
 
 const sectionNavItems = [
@@ -361,7 +362,7 @@ export default function AboutPage() {
           {
             label: '03 / Projects',
             title: 'Project Archive & Case Studies',
-            description: 'Browse all 12 projects across healthcare, logistics, workforce, e-commerce, and Laravel.',
+            description: `Browse all ${projects.length} projects across healthcare, web platforms, logistics, workforce, e-commerce, and Laravel.`,
             to: '/projects',
           },
           {

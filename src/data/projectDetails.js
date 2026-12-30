@@ -2,6 +2,30 @@
 // describe verifiable architecture and workflow decisions without inventing metrics.
 
 export const projectDetails = {
+  'aam-healthcare': {
+    serviceIds: ['custom-websites', 'react-frontend', 'maintenance-perf'],
+    implementation: [
+      'AAM Healthcare Solutions (aamcred.com) is structured for healthcare practice administrators looking for outsourced medical billing, credentialing, and denial management. The landing architecture foregrounds the core value proposition and physician-founded background alongside immediate action buttons to request a free practice audit or schedule a meeting.',
+      'The React frontend separates service explanations, target practice segments (Who We Help), regional coverage (Where We Work), and contact workflows into clear top-level navigation routes. Consistent typography, accessible contrast, and prominent phone and meeting links keep conversion paths visible without overwhelming visitors.',
+      'Because this is a live production client website, internal client practice records and backend billing integrations are not exposed publicly; the case study documents the deployed web interface and navigation structure visible on the live domain.',
+    ],
+  },
+  'hi-events-360': {
+    serviceIds: ['full-stack-apps', 'custom-websites', 'react-frontend'],
+    implementation: [
+      'HI Events 360 (hievents360.com) brings multiple event-planning verticals—Services, Products, Rentals, Venues, Marriage Aid, and dedicated Portals—into a unified React web marketplace. Visitors can move directly from exploring event capabilities to requesting a quote or signing into their portal.',
+      'The visual hierarchy uses high-contrast dark surfaces paired with warm copper and gold accents suited to Pakistani wedding and corporate event production. Clear call-to-action buttons (Book Your Event, Explore Services, Get a Quote) and an integrated WhatsApp widget keep inquiry paths accessible across desktop and mobile viewports.',
+      'Bundled with Vite for fast client-side navigation, the live platform serves as the public storefront and entry point for Hakim And Ibrahim Events 360 while keeping internal vendor, booking, and portal management workflows protected behind sign-in.',
+    ],
+  },
+  hubmicroo: {
+    serviceIds: ['custom-websites', 'react-frontend', 'maintenance-perf'],
+    implementation: [
+      'The Hubmicroo platform (hubmicroo.com) is built on Next.js and React to showcase custom web applications, mobile apps, and AI solutions. An updates banner at the top highlights recent case studies, while the hero pairs clear positioning copy with an interactive angled grid of product previews.',
+      'Navigation connects Services, Portfolio, What Our Clients Say, About Us, and Contact Us alongside a dark/light theme switcher and primary Get Started actions. Self-hosted WOFF2 fonts and preloaded WebP hero assets keep rendering crisp without external font blocking.',
+      'Built and maintained within the Hubmicroo team, the live site demonstrates production Next.js deployment, responsive layout discipline across screen sizes, and streamlined client inquiry routing via Get Started and WhatsApp.',
+    ],
+  },
   'hospital-management': {
     serviceIds: ['full-stack-apps', 'nodejs-backend', 'database-design'],
     implementation: [

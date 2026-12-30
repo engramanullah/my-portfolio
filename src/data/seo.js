@@ -141,6 +141,21 @@ const PROJECT_SEO = {
     description:
       'Case study of a hospital management system by Aman Ullah: OPD/IPD workflows, EMR, pharmacy, lab and radiology queues, ward beds and billing with RBAC.',
   },
+  'aam-healthcare': {
+    title: 'AAM Healthcare Solutions Case Study | Aman Ullah',
+    description:
+      'Live medical billing and revenue cycle management web platform for AAM Healthcare Solutions featuring credentialing, service pages, and practice audit flows.',
+  },
+  'hi-events-360': {
+    title: 'HI Events 360 Marketplace Case Study | Aman Ullah',
+    description:
+      'Live Pakistani events marketplace and planning platform for HI Events 360 covering venues, rentals, products, marriage aid, user portals, and quote requests.',
+  },
+  hubmicroo: {
+    title: 'Hubmicroo Company Platform Case Study | Aman Ullah',
+    description:
+      'Live Next.js company platform for Hubmicroo showcasing web, app, and AI services, interactive portfolio previews, client testimonials, and project inquiries.',
+  },
   'employee-management': {
     title: 'Employee Management System Case Study | Aman Ullah',
     description:
@@ -272,7 +287,7 @@ function projectSchema(project) {
     creator: { '@id': PERSON_ID },
     keywords: project.stack.join(', '),
     programmingLanguage: project.stack.filter(
-      (item) => !['Frontend Client', 'Backend REST API', 'Full Stack Architecture', 'E-Commerce', 'Web Application', 'Real Estate', 'Dashboard UI', 'Frontend', 'UI Motion', 'Authentication', 'Admin Dashboard'].includes(item)
+      (item) => !['Frontend Client', 'Backend REST API', 'Full Stack Architecture', 'E-Commerce', 'Web Application', 'Real Estate', 'Dashboard UI', 'Frontend', 'UI Motion', 'Authentication', 'Admin Dashboard', 'Responsive UI'].includes(item)
     ),
   };
   if (publicRepo?.url) {

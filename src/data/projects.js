@@ -1,6 +1,7 @@
 export const projectCategories = [
   'All',
   'Healthcare',
+  'Web Platforms',
   'Workforce',
   'Logistics',
   'E-commerce',
@@ -80,10 +81,133 @@ export const projects = [
     ],
   },
   {
+    id: 'aam-healthcare',
+    slug: 'aam-healthcare',
+    order: 13,
+    featuredRank: 2,
+    yearLabel: 'Live project',
+    title: 'AAM Healthcare Solutions',
+    category: 'Healthcare',
+    featured: true,
+    primaryFeatured: false,
+    summary:
+      'Live medical billing and revenue cycle management (RCM) web platform handling end-to-end billing, credentialing, denial management, and practice audit requests.',
+    outcomeLine:
+      'Production healthcare web platform deployed at aamcred.com connecting medical practices to billing, credentialing, and audit scheduling workflows.',
+    stack: ['React', 'JavaScript', 'CSS3', 'Responsive UI', 'Web Application'],
+    caseStudy: {
+      overview:
+        'AAM Healthcare Solutions is a live, physician-founded medical billing and revenue cycle management web platform serving healthcare practices.',
+      problem:
+        'Medical practices evaluating outsourced billing and credentialing services need clear service breakdowns, specialty coverage details, and immediate paths to book an audit or consultation.',
+      solution:
+        'Built and deployed a responsive React web application organizing end-to-end RCM services, credentialing workflows, specialty coverage, and direct practice audit scheduling.',
+      architecture:
+        'Component-based React single-page application bundled with Vite, featuring dedicated sections for services, Who We Help, Where We Work, consultation scheduling, and direct contact channels.',
+      features: [
+        'Service showcases for medical billing, credentialing, and denial management',
+        'Dedicated practice audit request and meeting scheduling entry points',
+        'Structured Who We Help, Where We Work, About Us, and Contact views',
+        'Responsive desktop and mobile navigation with direct phone access',
+      ],
+      challenges:
+        'Presenting complex healthcare billing and credentialing workflows clearly so clinic decision-makers can evaluate services and schedule audits in minimal clicks.',
+      outcomes:
+        'Live production website running at aamcred.com. Internal practice volume and billing metrics remain private to AAM Healthcare Solutions.',
+      role: 'Full Stack Web Developer — frontend architecture, responsive UI implementation, and production deployment.',
+    },
+    image: '/images/projects/aam-healthcare.jpg',
+    imageSourceType: 'Live capture (aamcred.com)',
+    liveUrl: 'https://aamcred.com/',
+    repos: [],
+  },
+  {
+    id: 'hi-events-360',
+    slug: 'hi-events-360',
+    order: 14,
+    featuredRank: 3,
+    yearLabel: 'Live project',
+    title: 'HI Events 360',
+    category: 'Web Platforms',
+    featured: true,
+    primaryFeatured: false,
+    summary:
+      'Live Pakistani events marketplace and event planning web platform (Hakim And Ibrahim Events 360) uniting services, rentals, venues, products, marriage aid, and portals.',
+    outcomeLine:
+      'Production events marketplace deployed at hievents360.com connecting wedding and corporate event clients with booking, quote, and portal workflows.',
+    stack: ['React', 'JavaScript', 'CSS3', 'Responsive UI', 'Web Application'],
+    caseStudy: {
+      overview:
+        'HI Events 360 (Hakim And Ibrahim Events 360) is a live Pakistani events marketplace and event production platform covering weddings, receptions, and corporate galas.',
+      problem:
+        'Event clients planning large-scale weddings and corporate events often coordinate separate vendors for venues, rentals, products, and planning instead of using one unified marketplace.',
+      solution:
+        'Developed and shipped a multi-module React web platform bringing event services, rentals, venues, products, marriage aid, user portals, and quote requests into a single interface.',
+      architecture:
+        'Vite-bundled React single-page application structured around modular marketplace routes (Services, Products, Rentals, Venues, Marriage Aid, Portals), sign-in entry, and direct quote/WhatsApp intake.',
+      features: [
+        'Unified navigation across Services, Products, Rentals, Venues, Marriage Aid, and Portals',
+        'Direct Get a Quote, Book Your Event, and Sign In client pathways',
+        'Event showcase tailored for Pakistani weddings, receptions, and corporate galas',
+        'Responsive dark-and-gold editorial interface with quick WhatsApp contact',
+      ],
+      challenges:
+        'Organizing a broad multi-category marketplace (rentals, venues, products, and portals) in a clean top-level navigation and conversion-focused landing layout.',
+      outcomes:
+        'Live production platform running at hievents360.com. Private booking and vendor transaction figures are not published publicly.',
+      role: 'Full Stack Web Developer — UI architecture, multi-section marketplace interface, and live deployment.',
+    },
+    image: '/images/projects/hi-events-360.jpg',
+    imageSourceType: 'Live capture (hievents360.com)',
+    liveUrl: 'https://hievents360.com/',
+    repos: [],
+  },
+  {
+    id: 'hubmicroo',
+    slug: 'hubmicroo',
+    order: 15,
+    featuredRank: 4,
+    yearLabel: 'Live project',
+    title: 'Hubmicroo Platform',
+    category: 'Web Platforms',
+    featured: true,
+    primaryFeatured: false,
+    summary:
+      'Live Next.js official web platform for Hubmicroo showcasing custom web apps, mobile apps, AI solutions, interactive portfolio previews, case studies, and client intake.',
+    outcomeLine:
+      'Production Next.js agency platform deployed at hubmicroo.com with interactive portfolio showcase, theme toggle, case studies, and project inquiry flows.',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Responsive UI', 'Web Application'],
+    caseStudy: {
+      overview:
+        'Hubmicroo (hubmicroo.com) is the live official company platform for a full-service web, mobile app, and AI development team.',
+      problem:
+        'A software and digital solutions agency needs a fast, modern showcase that demonstrates engineering polish, organizes multi-discipline services, and converts visitors into scoped project inquiries.',
+      solution:
+        'Built and deployed a Next.js and React web application featuring an interactive portfolio showcase, service breakdowns, client testimonials, dark/light theme switching, and direct lead capture.',
+      architecture:
+        'Next.js application with Turbopack bundling, React UI components, self-hosted WOFF2 typography, optimized WebP showcase assets, and dedicated routes for Services, Portfolio, Testimonials, About Us, and Contact.',
+      features: [
+        'Interactive hero showcase displaying live project previews and case study updates',
+        'Dedicated navigation for Services, Portfolio, What Our Clients Say, About Us, and Contact Us',
+        'Dark and light theme toggle paired with Get Started and Talk to Us conversion flows',
+        'Responsive layout with self-hosted fonts and integrated WhatsApp quick contact',
+      ],
+      challenges:
+        'Delivering rich visual showcase cards and smooth theme transitions while keeping page load performance crisp across desktop and mobile devices.',
+      outcomes:
+        'Live company platform operating at hubmicroo.com.',
+      role: 'Full Stack Web Developer — frontend implementation, Next.js components, responsive styling, and deployment support.',
+    },
+    image: '/images/projects/hubmicroo.jpg',
+    imageSourceType: 'Live capture (hubmicroo.com)',
+    liveUrl: 'https://hubmicroo.com/',
+    repos: [],
+  },
+  {
     id: 'employee-management',
     slug: 'employee-management',
     order: 2,
-    featuredRank: 2,
+    featuredRank: 5,
     yearLabel: 'Client project',
     title: 'Employee Management System',
     category: 'Workforce',
@@ -137,7 +261,7 @@ export const projects = [
     id: 'tms',
     slug: 'tms',
     order: 3,
-    featuredRank: 3,
+    featuredRank: 6,
     yearLabel: 'Client project',
     title: 'Transportation Management System (TMS)',
     category: 'Logistics',
@@ -191,7 +315,7 @@ export const projects = [
     id: 'shopnow',
     slug: 'shopnow',
     order: 4,
-    featuredRank: 4,
+    featuredRank: 7,
     yearLabel: 'Personal project',
     title: 'ShopNow E-Commerce Platform',
     category: 'E-commerce',
@@ -254,7 +378,7 @@ export const projects = [
     id: 'e-commerce',
     slug: 'e-commerce',
     order: 5,
-    featuredRank: 5,
+    featuredRank: 8,
     yearLabel: 'Client project',
     title: 'E-Commerce Storefront',
     category: 'E-commerce',
@@ -300,7 +424,7 @@ export const projects = [
     id: 'real-estate',
     slug: 'real-estate',
     order: 6,
-    featuredRank: 6,
+    featuredRank: 9,
     yearLabel: 'Client project',
     title: 'Real Estate Platform',
     category: 'Real Estate',
@@ -346,7 +470,7 @@ export const projects = [
     id: 'elara-laravel',
     slug: 'elara-laravel',
     order: 7,
-    featuredRank: 7,
+    featuredRank: 10,
     yearLabel: 'Client project',
     title: 'Elara Laravel Portal & Admin',
     category: 'Laravel',
@@ -392,7 +516,7 @@ export const projects = [
     id: 'laravel-auth',
     slug: 'laravel-auth',
     order: 8,
-    featuredRank: 8,
+    featuredRank: 11,
     yearLabel: 'Client project',
     title: 'Laravel Authentication Starter',
     category: 'Laravel',
@@ -437,7 +561,7 @@ export const projects = [
     id: 'my-laravel-project',
     slug: 'my-laravel-project',
     order: 9,
-    featuredRank: 9,
+    featuredRank: 12,
     yearLabel: 'Personal project',
     title: 'My Laravel Project',
     category: 'Laravel',
@@ -482,7 +606,7 @@ export const projects = [
     id: 'winkup-dashboard',
     slug: 'winkup-dashboard',
     order: 10,
-    featuredRank: 10,
+    featuredRank: 13,
     yearLabel: 'Client project',
     title: 'Winkup Dashboard',
     category: 'Dashboards',
@@ -527,7 +651,7 @@ export const projects = [
     id: 'lms-frontend',
     slug: 'lms-frontend',
     order: 11,
-    featuredRank: 11,
+    featuredRank: 14,
     yearLabel: 'Personal project',
     title: 'LMS Frontend',
     category: 'Dashboards',
@@ -572,7 +696,7 @@ export const projects = [
     id: 'animated-website',
     slug: 'animated-website',
     order: 12,
-    featuredRank: 12,
+    featuredRank: 15,
     yearLabel: 'Client project',
     title: 'Animated Website',
     category: 'Dashboards',
